@@ -14,8 +14,8 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
 - Telas com letras e botões grandes, "Mostrar senha" e avisos de erro com ícone e texto.
 - Lista de exercícios com explicação simples e filtro por parte do corpo.
-- Fichas de treino: criar, editar e apagar. Tocar em um exercício mostra o desenho do movimento, como fazer, séries e repetições; segurar e arrastar muda a ordem.
-- Desenhos animados dos 23 exercícios, feitos em SVG no próprio projeto (`frontend/src/utils/poses.js`).
+- Fichas de treino: criar, editar e apagar. Segurar e arrastar muda a ordem dos exercícios.
+- Guia dos 23 exercícios: ilustração do começo e do fim do movimento, o que usar, como segurar, passo a passo, respiração e cuidados.
 - Testes automatizados da API e das telas.
 
 **Planejado**
@@ -67,14 +67,16 @@ proj_fichy/
 │   └── tests/           testes automatizados
 ├── frontend/
 │   ├── index.html
+│   ├── public/          ilustrações dos exercícios
 │   ├── src/
 │   │   ├── App.jsx      rotas das telas
 │   │   ├── styles.css   cores, letras e botões
 │   │   ├── componentes/ campos, avisos, menu e barra com anilhas
+│   │   ├── dados/       guia completo de cada exercício
 │   │   ├── hooks/       sessão, busca de dados e envio de formulários
 │   │   ├── paginas/     uma por tela
 │   │   ├── servicos/    api.js, com todas as chamadas à API
-│   │   └── utils/       conferência dos campos, textos e poses dos desenhos
+│   │   └── utils/       conferência dos campos e textos
 │   └── tests/           testes das telas
 └── docs/                planejamento e desenho das telas
 ```
@@ -170,11 +172,12 @@ npm test
 ## Créditos
 
 - Fonte [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), do Braille Institute, feita para facilitar a leitura (licença OFL).
+- Ilustrações dos exercícios: [Everkinetic](https://github.com/everkinetic/data) e [Bryl Lim, Workout Guide](https://github.com/bryllim/workout-guide), sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br). Detalhes em [LICENCA.md](frontend/public/exercicios/LICENCA.md).
 - O visual seguiu orientações do [unslop](https://github.com/heydamir/unslop), de Damir Sokolovsky (CC BY 4.0), e do [Hallmark](https://github.com/nutlope/hallmark) (MIT).
 
 ## Licença
 
-Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
+Código distribuído sob a licença MIT. Veja [LICENSE](LICENSE). As ilustrações dos exercícios têm licença própria, a CC BY-SA 4.0.
 
 ---
 

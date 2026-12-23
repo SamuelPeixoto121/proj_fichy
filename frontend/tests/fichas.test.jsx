@@ -65,7 +65,7 @@ test('cria uma ficha escolhendo exercícios e ajustando as séries', async () =>
   expect((await screen.findByLabelText('Nome da ficha')).value).toBe('Treino A');
   expect(screen.queryByRole('group', { name: 'Séries de Supino reto' })).toBeNull();
   await pessoa.click(screen.getByRole('button', { name: 'Supino reto' }));
-  expect(screen.getByText('Empurre a barra para cima.')).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Como segurar' })).toBeTruthy();
   expect(screen.getByRole('img', { name: /Supino reto/ })).toBeTruthy();
   const series = screen.getByRole('group', { name: 'Séries de Supino reto' });
   await pessoa.click(within(series).getByRole('button', { name: 'Aumentar séries' }));

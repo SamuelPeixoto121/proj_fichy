@@ -397,7 +397,7 @@ form {
 }
 
 .cartao-detalhes h2 {
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 @keyframes abrir {
@@ -517,78 +517,65 @@ form {
   color: var(--branco);
 }
 
-/* Desenhos dos exercícios */
+/* Desenho e explicação dos exercícios */
 
-.desenho {
-  display: block;
+.figura {
+  position: relative;
+  height: 280px;
+}
+
+.figura img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
 }
 
-.d-chao {
-  stroke: #cfcfcf;
-  stroke-width: 3;
+.figura img.visivel {
+  opacity: 1;
 }
 
-.d-aparelho {
-  stroke: #a3a3a3;
-  stroke-width: 7;
+.vistas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.d-caixa {
-  fill: #a3a3a3;
+.vistas .filtro {
+  padding: 0 12px;
 }
 
-.d-fio {
-  stroke: #a3a3a3;
-  stroke-width: 2.5;
+.guia {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.d-membro {
-  stroke: var(--preto);
-  stroke-width: 12;
+.guia ul,
+.guia ol {
+  margin: 4px 0 0;
+  padding-left: 1.4rem;
 }
 
-.d-fundo {
-  stroke: #7a7a7a;
+.guia li + li {
+  margin-top: 6px;
 }
 
-.d-borda {
-  stroke: var(--branco);
-  stroke-width: 17;
+.guia ol li::marker {
+  font-weight: 700;
 }
 
-.d-tronco {
-  stroke: var(--preto);
-  stroke-width: 22;
+.cuidados {
+  padding: 14px;
+  border: 2px solid var(--preto);
+  border-radius: 12px;
 }
 
-.d-cabeca {
-  fill: var(--preto);
-}
-
-.d-peso {
-  fill: var(--cor);
-  stroke: var(--preto);
-  stroke-width: 3;
-}
-
-.d-contorno {
-  stroke: var(--preto);
-  stroke-width: 12;
-}
-
-.d-barra {
-  stroke: var(--cor);
-  stroke-width: 6;
-}
-
-.d-contorno.d-halter {
-  stroke-width: 18;
-}
-
-.d-barra.d-halter {
-  stroke-width: 12;
+.cuidados p {
+  margin-top: 12px;
 }
