@@ -22,6 +22,7 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - A pessoa vai escolher a cor no Perfil (etapa 7): amarelo `#F5C400`, laranja `#FF8A1F`, vermelho `#FF5A4F`, rosa `#FF7DB0`, azul `#4DBDFF` ou verde `#A8D91A`. A escolha fica salva na conta.
 - Texto em cima da cor é sempre preto; a cor nunca é usada em letras. Avisos de erro têm ícone e texto, sem depender de cor.
 - Barra com anilhas: cada par pintado é uma etapa feita.
+- Desenho novo de exercício: criar a pose em `frontend/src/utils/poses.js`, com o mesmo nome do exercício no banco. Sem pose, o cartão abre sem desenho.
 - Tamanhos de letra em `rem`, para a opção de letra maior.
 
 ## Estado atual

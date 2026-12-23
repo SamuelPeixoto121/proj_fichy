@@ -14,7 +14,8 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
 - Telas com letras e botões grandes, "Mostrar senha" e avisos de erro com ícone e texto.
 - Lista de exercícios com explicação simples e filtro por parte do corpo.
-- Fichas de treino: criar, editar e apagar, com séries e repetições ajustadas por botões − e +, e ordem dos exercícios ao arrastar.
+- Fichas de treino: criar, editar e apagar. Tocar em um exercício mostra o desenho do movimento, como fazer, séries e repetições; segurar e arrastar muda a ordem.
+- Desenhos animados dos 23 exercícios, feitos em SVG no próprio projeto (`frontend/src/utils/poses.js`).
 - Testes automatizados da API e das telas.
 
 **Planejado**
@@ -73,7 +74,7 @@ proj_fichy/
 │   │   ├── hooks/       sessão, busca de dados e envio de formulários
 │   │   ├── paginas/     uma por tela
 │   │   ├── servicos/    api.js, com todas as chamadas à API
-│   │   └── utils/       conferência dos campos e textos
+│   │   └── utils/       conferência dos campos, textos e poses dos desenhos
 │   └── tests/           testes das telas
 └── docs/                planejamento e desenho das telas
 ```

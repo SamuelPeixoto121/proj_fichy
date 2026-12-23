@@ -1,4 +1,4 @@
-import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
+import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
 import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -7,11 +7,17 @@ const INSTRUCOES = {
   draggable: 'Aperte espaço para pegar o exercício, use as setas para mover e espaço de novo para soltar. Esc cancela.',
 };
 
-// Lista que muda de ordem ao arrastar pela alça. Cada item precisa de "id" e "nome".
+// Enter abre o exercício, então só o espaço pega para mover.
+const TECLAS = { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter'] };
+
+// Lista que muda de ordem ao segurar e arrastar. Cada item precisa de "id" e "nome".
+// "children" recebe o item e o que colocar no botão que serve de pegador.
 export default function ListaArrastavel({ itens, aoMudar, children }) {
   const sensores = useSensors(
-    useSensor(PointerSensor),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    // No celular é preciso segurar um instante; assim, passar o dedo só rola a tela.
+    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates, keyboardCodes: TECLAS })
   );
   const posicao = (id) => itens.findIndex((i) => i.id === id);
   const nome = (id) => itens[posicao(id)].nome;
@@ -34,12 +40,13 @@ export default function ListaArrastavel({ itens, aoMudar, children }) {
       collisionDetection={closestCenter}
       modifiers={[restrictToVerticalAxis, restrictToParentElement]}
       accessibility={{ announcements: avisos, screenReaderInstructions: INSTRUCOES }}
+      onDragStart={() => navigator.vibrate?.(15)}
       onDragEnd={soltar}
     >
       <SortableContext items={itens} strategy={verticalListSortingStrategy}>
-        <ul className="lista">
+        <ul className="cartoes">
           {itens.map((item) => (
-            <ItemArrastavel key={item.id} item={item} podeMover={itens.length > 1}>
+            <ItemArrastavel key={item.id} item={item}>
               {children}
             </ItemArrastavel>
           ))}
@@ -49,39 +56,22 @@ export default function ListaArrastavel({ itens, aoMudar, children }) {
   );
 }
 
-function ItemArrastavel({ item, podeMover, children }) {
+function ItemArrastavel({ item, children }) {
   const { setNodeRef, setActivatorNodeRef, attributes, listeners, transform, transition, isDragging } =
     useSortable({ id: item.id });
-
-  const alca = podeMover && (
-    <button
-      type="button"
-      ref={setActivatorNodeRef}
-      className="alca"
-      {...attributes}
-      {...listeners}
-      aria-roledescription="item que muda de lugar"
-      aria-label={`Mover ${item.nome}`}
-    >
-      <IconeAlca />
-    </button>
-  );
+  const pegador = {
+    ref: setActivatorNodeRef,
+    'aria-describedby': attributes['aria-describedby'],
+    ...listeners,
+  };
 
   return (
     <li
       ref={setNodeRef}
-      className={isDragging ? 'arrastando' : undefined}
+      className={isDragging ? 'cartao arrastando' : 'cartao'}
       style={{ transform: CSS.Translate.toString(transform), transition }}
     >
-      {children(item, alca)}
+      <div className="cartao-corpo">{children(item, pegador)}</div>
     </li>
-  );
-}
-
-export function IconeAlca() {
-  return (
-    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
   );
 }

@@ -7,6 +7,7 @@ const paraTela = (ficha) => ({
     exercicioId: item.exercicioId,
     nome: item.exercicio.nome,
     grupoMuscular: item.exercicio.grupoMuscular,
+    instrucoes: item.exercicio.instrucoes,
     series: item.series,
     repeticoes: item.repeticoes,
   })),

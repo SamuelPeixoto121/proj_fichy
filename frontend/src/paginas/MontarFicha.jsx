@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import Ajuste from '../componentes/Ajuste.jsx';
 import AvisoErro from '../componentes/AvisoErro.jsx';
 import Campo from '../componentes/Campo.jsx';
 import Carregamento from '../componentes/Carregamento.jsx';
+import CartaoExercicio from '../componentes/CartaoExercicio.jsx';
 import Confirmar from '../componentes/Confirmar.jsx';
-import ListaArrastavel, { IconeAlca } from '../componentes/ListaArrastavel.jsx';
+import ListaArrastavel from '../componentes/ListaArrastavel.jsx';
 import Voltar from '../componentes/Voltar.jsx';
 import EscolherExercicios from './EscolherExercicios.jsx';
 import { useAcao } from '../hooks/useAcao.js';
@@ -46,6 +46,7 @@ function Editor({ ficha }) {
 
   const [nome, setNome] = useState(ficha.nome);
   const [itens, setItens] = useState(ficha.itens);
+  const [aberto, setAberto] = useState(null);
   const [pergunta, setPergunta] = useState('');
 
   const endereco = `/fichas/${ficha.id ?? 'nova'}`;
@@ -58,8 +59,8 @@ function Editor({ ficha }) {
 
   function alternar(exercicio) {
     if (itens.some((i) => i.exercicioId === exercicio.id)) return tirar(exercicio.id);
-    const { id, nome: nomeDoExercicio, grupoMuscular } = exercicio;
-    setItens([...itens, { exercicioId: id, nome: nomeDoExercicio, grupoMuscular, series: 3, repeticoes: 12 }]);
+    const { id: exercicioId, ...dados } = exercicio;
+    setItens([...itens, { exercicioId, ...dados, series: 3, repeticoes: 12 }]);
   }
 
   function salvar(evento) {
@@ -142,34 +143,25 @@ function Editor({ ficha }) {
         <form onSubmit={salvar} noValidate>
           <Campo id="nome" rotulo="Nome da ficha" placeholder="Treino A" maxLength={60} autoComplete="off" value={nome} onChange={(e) => setNome(e.target.value)} />
 
-          {itens.length > 1 && (
-            <p className="dica-ordem">
-              <IconeAlca /> Segure neste sinal e arraste para mudar a ordem.
-            </p>
-          )}
           {itens.length > 0 && (
-            <ListaArrastavel
-              itens={itens.map((i) => ({ ...i, id: i.exercicioId }))}
-              aoMudar={setItens}
-            >
-              {(item, alca) => (
-                <>
-                  <div className="linha">
-                    <div className="nome-com-alca">
-                      {alca}
-                      <h2>{item.nome}</h2>
-                    </div>
-                    <button type="button" className="botao-pequeno" aria-label={`Tirar ${item.nome}`} onClick={() => tirar(item.exercicioId)}>
-                      Tirar
-                    </button>
-                  </div>
-                  <div className="ajustes">
-                    <Ajuste rotulo="Séries" de={item.nome} valor={item.series} minimo={1} maximo={10} aoMudar={(series) => ajustar(item.exercicioId, { series })} />
-                    <Ajuste rotulo="Repetições" de={item.nome} valor={item.repeticoes} minimo={1} maximo={50} aoMudar={(repeticoes) => ajustar(item.exercicioId, { repeticoes })} />
-                  </div>
-                </>
-              )}
-            </ListaArrastavel>
+            <>
+              <p className="apoio">
+                Toque no exercício para ver como fazer.
+                {itens.length > 1 && ' Segure e arraste para mudar a ordem.'}
+              </p>
+              <ListaArrastavel itens={itens.map((i) => ({ ...i, id: i.exercicioId }))} aoMudar={setItens}>
+                {(item, pegador) => (
+                  <CartaoExercicio
+                    item={item}
+                    pegador={pegador}
+                    aberto={aberto === item.id}
+                    aoAbrir={() => setAberto(aberto === item.id ? null : item.id)}
+                    aoAjustar={(mudanca) => ajustar(item.id, mudanca)}
+                    aoTirar={() => tirar(item.id)}
+                  />
+                )}
+              </ListaArrastavel>
+            </>
           )}
 
           <button type="button" className="botao-secundario" onClick={() => navegar(`${endereco}/exercicios`)}>

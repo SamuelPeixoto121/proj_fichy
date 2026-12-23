@@ -6,8 +6,8 @@ import { criarApp } from '../src/app.js';
 process.env.JWT_SECRET = 'segredo-somente-para-os-testes-1234567890';
 
 const exercicios = [
-  { id: 1, nome: 'Supino reto', grupoMuscular: 'Peito' },
-  { id: 2, nome: 'Leg press', grupoMuscular: 'Pernas' },
+  { id: 1, nome: 'Supino reto', grupoMuscular: 'Peito', instrucoes: 'Empurre a barra.' },
+  { id: 2, nome: 'Leg press', grupoMuscular: 'Pernas', instrucoes: 'Empurre a plataforma.' },
 ];
 
 // Imita o banco em memória, respeitando os filtros do "where".
@@ -69,7 +69,14 @@ describe('fichas de treino', () => {
       {
         id: 1,
         nome: 'Treino A',
-        itens: [{ exercicioId: 1, nome: 'Supino reto', grupoMuscular: 'Peito', series: 3, repeticoes: 12 }],
+        itens: [{
+          exercicioId: 1,
+          nome: 'Supino reto',
+          grupoMuscular: 'Peito',
+          instrucoes: 'Empurre a barra.',
+          series: 3,
+          repeticoes: 12,
+        }],
       },
     ]);
   });

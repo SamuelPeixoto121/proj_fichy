@@ -13,7 +13,7 @@ const exercicios = [
 const treinoA = {
   id: 7,
   nome: 'Treino A',
-  itens: [{ exercicioId: 1, nome: 'Supino reto', grupoMuscular: 'Peito', series: 3, repeticoes: 12 }],
+  itens: [{ exercicioId: 1, nome: 'Supino reto', grupoMuscular: 'Peito', instrucoes: 'Empurre a barra para cima.', series: 3, repeticoes: 12 }],
 };
 let respostas;
 
@@ -63,6 +63,10 @@ test('cria uma ficha escolhendo exercícios e ajustando as séries', async () =>
   await pessoa.click(screen.getByRole('button', { name: 'Pronto, 2 exercícios' }));
 
   expect((await screen.findByLabelText('Nome da ficha')).value).toBe('Treino A');
+  expect(screen.queryByRole('group', { name: 'Séries de Supino reto' })).toBeNull();
+  await pessoa.click(screen.getByRole('button', { name: 'Supino reto' }));
+  expect(screen.getByText('Empurre a barra para cima.')).toBeTruthy();
+  expect(screen.getByRole('img', { name: /Supino reto/ })).toBeTruthy();
   const series = screen.getByRole('group', { name: 'Séries de Supino reto' });
   await pessoa.click(within(series).getByRole('button', { name: 'Aumentar séries' }));
   await pessoa.click(screen.getByRole('button', { name: 'Salvar ficha' }));
@@ -118,7 +122,8 @@ test('apagar pede confirmação', async () => {
 test('voltar com mudanças pergunta antes de perder', async () => {
   const pessoa = abrir('/fichas/7');
 
-  await pessoa.click(await screen.findByRole('button', { name: 'Tirar Supino reto' }));
+  await pessoa.click(await screen.findByRole('button', { name: 'Supino reto' }));
+  await pessoa.click(screen.getByRole('button', { name: 'Tirar Supino reto da ficha' }));
   await pessoa.click(screen.getByRole('button', { name: 'Voltar' }));
   await pessoa.click(screen.getByRole('button', { name: 'Continuar na ficha' }));
   expect(screen.queryByText('Supino reto')).toBeNull();
@@ -142,7 +147,7 @@ test('muda a ordem dos exercícios e salva', async () => {
   const pessoa = abrir('/fichas/7');
   const esperar = () => new Promise((pronto) => { setTimeout(pronto, 50); });
 
-  (await screen.findByRole('button', { name: 'Mover Supino reto' })).focus();
+  (await screen.findByRole('button', { name: 'Supino reto' })).focus();
   for (const tecla of ['[Space]', '[ArrowDown]', '[Space]']) {
     await pessoa.keyboard(tecla);
     await esperar();
