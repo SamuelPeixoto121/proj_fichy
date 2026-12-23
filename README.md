@@ -13,11 +13,12 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Banco de dados com 23 exercícios iniciais, separados por grupo muscular.
 - Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
 - Telas com letras e botões grandes, "Mostrar senha" e avisos de erro com ícone e texto.
+- Lista de exercícios com explicação simples e filtro por parte do corpo.
 - Testes automatizados da API e das telas.
 
 **Planejado**
 
-- Lista de exercícios, fichas de treino, registro do treino e histórico.
+- Fichas de treino, registro do treino e histórico.
 - Escolha da cor do app e letra maior, no perfil.
 - Depois da primeira versão: acompanhamento por personal trainer.
 
@@ -67,7 +68,7 @@ proj_fichy/
 │   │   ├── App.jsx      rotas das telas
 │   │   ├── styles.css   cores, letras e botões
 │   │   ├── componentes/ campos, avisos e barra com anilhas
-│   │   ├── hooks/       sessão do usuário e envio de formulários
+│   │   ├── hooks/       sessão, busca de dados e envio de formulários
 │   │   ├── paginas/     uma por tela
 │   │   ├── servicos/    api.js, com todas as chamadas à API
 │   │   └── utils/       conferência dos campos
@@ -144,6 +145,7 @@ Todos rodam na raiz do projeto.
 | POST | `/api/auth/login` | Público | Entra na conta |
 | POST | `/api/auth/logout` | Público | Sai da conta |
 | GET | `/api/auth/eu` | Logado | Dados do usuário logado |
+| GET | `/api/exercicios` | Logado | Lista de exercícios |
 
 ## Segurança
 

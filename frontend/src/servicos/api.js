@@ -34,3 +34,5 @@ export const buscarUsuario = () => chamar('GET', '/auth/eu');
 export const cadastrar = (dados) => chamar('POST', '/auth/cadastro', dados);
 export const entrar = (dados) => chamar('POST', '/auth/login', dados);
 export const sair = () => chamar('POST', '/auth/logout');
+
+export const buscarExercicios = () => chamar('GET', '/exercicios');

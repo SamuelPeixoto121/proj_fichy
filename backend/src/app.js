@@ -1,12 +1,13 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { Usuario } from './models/index.js';
+import { Exercicio, Usuario } from './models/index.js';
 import { criarAuthRoutes } from './routes/authRoutes.js';
+import { criarExercicioRoutes } from './routes/exercicioRoutes.js';
 import { cabecalhosDeSeguranca } from './middlewares/seguranca.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/erros.js';
 
-// Os testes passam um "Usuario" falso, para não mexer no banco de verdade.
-export function criarApp({ usuarios = Usuario } = {}) {
+// Os testes passam models falsos, para não mexer no banco de verdade.
+export function criarApp({ usuarios = Usuario, exercicios = Exercicio } = {}) {
   const app = express();
 
   app.disable('x-powered-by');
@@ -19,6 +20,7 @@ export function criarApp({ usuarios = Usuario } = {}) {
   });
 
   app.use('/api/auth', criarAuthRoutes(usuarios));
+  app.use('/api/exercicios', criarExercicioRoutes(exercicios));
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErros);

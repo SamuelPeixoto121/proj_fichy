@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import AvisoErro from '../componentes/AvisoErro.jsx';
 import Campo from '../componentes/Campo.jsx';
 import CampoSenha from '../componentes/CampoSenha.jsx';
+import Voltar from '../componentes/Voltar.jsx';
 import { useEnvio } from '../hooks/useEnvio.js';
 import { useSessao } from '../hooks/useSessao.jsx';
 import { validarCadastro } from '../utils/validarConta.js';
@@ -13,12 +14,7 @@ export default function CriarConta() {
   return (
     <div className="tela">
       <header className="topo">
-        <Link className="voltar" to="/entrar">
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-          Voltar
-        </Link>
+        <Voltar para="/entrar" />
         <h1>Criar conta</h1>
       </header>
       <main>

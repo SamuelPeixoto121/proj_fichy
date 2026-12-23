@@ -24,10 +24,14 @@ export function SessaoProvider({ children }) {
     carregar();
   }, [carregar]);
 
+  // Usado quando a API avisa que o login venceu: volta para a tela Entrar.
+  const expirar = useCallback(() => setUsuario(null), []);
+
   const valor = {
     usuario,
     situacao,
     carregar,
+    expirar,
     entrar: async (dados) => setUsuario((await api.entrar(dados)).usuario),
     cadastrar: async (dados) => setUsuario((await api.cadastrar(dados)).usuario),
     sair: async () => {

@@ -3,6 +3,7 @@ import { useSessao } from './hooks/useSessao.jsx';
 import Entrar from './paginas/Entrar.jsx';
 import CriarConta from './paginas/CriarConta.jsx';
 import Inicio from './paginas/Inicio.jsx';
+import Exercicios from './paginas/Exercicios.jsx';
 import SemConexao from './paginas/SemConexao.jsx';
 
 function SoLogado() {
@@ -31,6 +32,7 @@ export default function App() {
       </Route>
       <Route element={<SoLogado />}>
         <Route path="/" element={<Inicio />} />
+        <Route path="/exercicios" element={<Exercicios />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import AvisoErro from '../componentes/AvisoErro.jsx';
 import { useSessao } from '../hooks/useSessao.jsx';
 
@@ -16,6 +17,7 @@ export default function Inicio() {
         <p>Sua conta está pronta. Em breve, suas fichas de treino vão aparecer aqui.</p>
         <AvisoErro>{erro}</AvisoErro>
         <div className="acoes">
+          <Link className="botao" to="/exercicios">Ver exercícios</Link>
           <button className="botao-secundario" onClick={() => sair().catch((falha) => setErro(falha.message))}>
             Sair da conta
           </button>
