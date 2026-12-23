@@ -311,6 +311,59 @@ form {
   text-decoration: underline;
 }
 
+/* Arrastar para mudar a ordem */
+
+.dica-ordem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--apoio);
+}
+
+.dica-ordem svg {
+  flex-shrink: 0;
+}
+
+.nome-com-alca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nome-com-alca h2 {
+  min-width: 0;
+}
+
+.alca {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--preto);
+  border-radius: 12px;
+  background: var(--branco);
+  cursor: grab;
+  /* Sem isto, o celular rolaria a tela em vez de arrastar. */
+  touch-action: none;
+}
+
+.lista .arrastando {
+  position: relative;
+  z-index: 1;
+  border-bottom-color: transparent;
+  background: var(--branco);
+  border-radius: 4px;
+  box-shadow: 0 0 0 10px var(--branco), 0 0 0 13px var(--preto);
+}
+
+.arrastando .alca {
+  background: var(--cor);
+  cursor: grabbing;
+}
+
 /* Botões − e + */
 
 .ajustes {

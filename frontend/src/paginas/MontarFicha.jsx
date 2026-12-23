@@ -5,6 +5,7 @@ import AvisoErro from '../componentes/AvisoErro.jsx';
 import Campo from '../componentes/Campo.jsx';
 import Carregamento from '../componentes/Carregamento.jsx';
 import Confirmar from '../componentes/Confirmar.jsx';
+import ListaArrastavel, { IconeAlca } from '../componentes/ListaArrastavel.jsx';
 import Voltar from '../componentes/Voltar.jsx';
 import EscolherExercicios from './EscolherExercicios.jsx';
 import { useAcao } from '../hooks/useAcao.js';
@@ -141,12 +142,23 @@ function Editor({ ficha }) {
         <form onSubmit={salvar} noValidate>
           <Campo id="nome" rotulo="Nome da ficha" placeholder="Treino A" maxLength={60} autoComplete="off" value={nome} onChange={(e) => setNome(e.target.value)} />
 
+          {itens.length > 1 && (
+            <p className="dica-ordem">
+              <IconeAlca /> Segure neste sinal e arraste para mudar a ordem.
+            </p>
+          )}
           {itens.length > 0 && (
-            <ul className="lista">
-              {itens.map((item) => (
-                <li key={item.exercicioId}>
+            <ListaArrastavel
+              itens={itens.map((i) => ({ ...i, id: i.exercicioId }))}
+              aoMudar={setItens}
+            >
+              {(item, alca) => (
+                <>
                   <div className="linha">
-                    <h2>{item.nome}</h2>
+                    <div className="nome-com-alca">
+                      {alca}
+                      <h2>{item.nome}</h2>
+                    </div>
                     <button type="button" className="botao-pequeno" aria-label={`Tirar ${item.nome}`} onClick={() => tirar(item.exercicioId)}>
                       Tirar
                     </button>
@@ -155,9 +167,9 @@ function Editor({ ficha }) {
                     <Ajuste rotulo="Séries" de={item.nome} valor={item.series} minimo={1} maximo={10} aoMudar={(series) => ajustar(item.exercicioId, { series })} />
                     <Ajuste rotulo="Repetições" de={item.nome} valor={item.repeticoes} minimo={1} maximo={50} aoMudar={(repeticoes) => ajustar(item.exercicioId, { repeticoes })} />
                   </div>
-                </li>
-              ))}
-            </ul>
+                </>
+              )}
+            </ListaArrastavel>
           )}
 
           <button type="button" className="botao-secundario" onClick={() => navegar(`${endereco}/exercicios`)}>

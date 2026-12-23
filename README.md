@@ -14,7 +14,7 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
 - Telas com letras e botões grandes, "Mostrar senha" e avisos de erro com ícone e texto.
 - Lista de exercícios com explicação simples e filtro por parte do corpo.
-- Fichas de treino: criar, editar e apagar, com séries e repetições ajustadas por botões − e +.
+- Fichas de treino: criar, editar e apagar, com séries e repetições ajustadas por botões − e +, e ordem dos exercícios ao arrastar.
 - Testes automatizados da API e das telas.
 
 **Planejado**
@@ -27,7 +27,7 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 
 | Camada | Tecnologias |
 | --- | --- |
-| Frontend | React 19, React Router, Vite, CSS |
+| Frontend | React 19, React Router, dnd-kit, Vite, CSS |
 | Backend | Node.js, Express 5 (MVC) |
 | Banco de dados | MySQL 8 com Sequelize |
 | Autenticação | JWT em cookie `httpOnly` e `bcryptjs` |

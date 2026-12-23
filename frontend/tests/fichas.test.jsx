@@ -33,6 +33,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 function abrir(rota) {
@@ -125,4 +126,33 @@ test('voltar com mudanças pergunta antes de perder', async () => {
   await pessoa.click(screen.getByRole('button', { name: 'Voltar' }));
   await pessoa.click(screen.getByRole('button', { name: 'Sair sem salvar' }));
   expect(await screen.findByRole('heading', { name: 'Minhas fichas' })).toBeTruthy();
+});
+
+test('muda a ordem dos exercícios e salva', async () => {
+  // O jsdom não desenha a tela: aqui cada linha da lista ganha uma posição de mentira.
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function posicao() {
+    const linha = this.closest('li');
+    const top = linha ? [...linha.parentElement.children].indexOf(linha) * 100 : 0;
+    return { top, bottom: top + 100, left: 0, right: 300, width: 300, height: linha ? 100 : 1000, x: 0, y: top };
+  });
+  const legPress = { exercicioId: 2, nome: 'Leg press', grupoMuscular: 'Pernas', series: 3, repeticoes: 10 };
+  respostas['GET /api/fichas/7'] = () =>
+    responder(200, { ficha: { ...treinoA, itens: [...treinoA.itens, legPress] } });
+  respostas['PUT /api/fichas/7'] = () => responder(200, { id: 7 });
+  const pessoa = abrir('/fichas/7');
+  const esperar = () => new Promise((pronto) => { setTimeout(pronto, 50); });
+
+  (await screen.findByRole('button', { name: 'Mover Supino reto' })).focus();
+  for (const tecla of ['[Space]', '[ArrowDown]', '[Space]']) {
+    await pessoa.keyboard(tecla);
+    await esperar();
+  }
+  await pessoa.click(screen.getByRole('button', { name: 'Salvar ficha' }));
+  await screen.findByRole('heading', { name: 'Minhas fichas' });
+
+  const { itens } = JSON.parse(enviados('PUT')[0][1].body);
+  expect(itens).toEqual([
+    { exercicioId: 2, series: 3, repeticoes: 10 },
+    { exercicioId: 1, series: 3, repeticoes: 12 },
+  ]);
 });

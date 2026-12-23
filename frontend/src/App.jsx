@@ -1,4 +1,5 @@
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useSessao } from './hooks/useSessao.jsx';
 import Entrar from './paginas/Entrar.jsx';
 import CriarConta from './paginas/CriarConta.jsx';
@@ -21,6 +22,12 @@ function SoVisitante() {
 
 export default function App() {
   const { situacao } = useSessao();
+  const { pathname } = useLocation();
+
+  // Toda tela abre do começo, mesmo se a anterior estava rolada.
+  useLayoutEffect(() => {
+    document.documentElement.scrollTop = 0;
+  }, [pathname]);
 
   if (situacao === 'carregando') {
     return <p className="carregando" role="status">Carregando...</p>;
