@@ -36,3 +36,9 @@ export const entrar = (dados) => chamar('POST', '/auth/login', dados);
 export const sair = () => chamar('POST', '/auth/logout');
 
 export const buscarExercicios = () => chamar('GET', '/exercicios');
+
+export const buscarFichas = () => chamar('GET', '/fichas');
+export const buscarFicha = (id) => chamar('GET', `/fichas/${encodeURIComponent(id)}`);
+export const criarFicha = (dados) => chamar('POST', '/fichas', dados);
+export const editarFicha = (id, dados) => chamar('PUT', `/fichas/${id}`, dados);
+export const apagarFicha = (id) => chamar('DELETE', `/fichas/${id}`);

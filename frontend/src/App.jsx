@@ -4,6 +4,9 @@ import Entrar from './paginas/Entrar.jsx';
 import CriarConta from './paginas/CriarConta.jsx';
 import Inicio from './paginas/Inicio.jsx';
 import Exercicios from './paginas/Exercicios.jsx';
+import Fichas from './paginas/Fichas.jsx';
+import MontarFicha from './paginas/MontarFicha.jsx';
+import Perfil from './paginas/Perfil.jsx';
 import SemConexao from './paginas/SemConexao.jsx';
 
 function SoLogado() {
@@ -33,6 +36,9 @@ export default function App() {
       <Route element={<SoLogado />}>
         <Route path="/" element={<Inicio />} />
         <Route path="/exercicios" element={<Exercicios />} />
+        <Route path="/fichas" element={<Fichas />} />
+        <Route path="/fichas/:id/*" element={<MontarFicha />} />
+        <Route path="/perfil" element={<Perfil />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

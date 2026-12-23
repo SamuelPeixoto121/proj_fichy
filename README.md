@@ -14,11 +14,12 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
 - Telas com letras e botões grandes, "Mostrar senha" e avisos de erro com ícone e texto.
 - Lista de exercícios com explicação simples e filtro por parte do corpo.
+- Fichas de treino: criar, editar e apagar, com séries e repetições ajustadas por botões − e +.
 - Testes automatizados da API e das telas.
 
 **Planejado**
 
-- Fichas de treino, registro do treino e histórico.
+- Registro do treino e histórico.
 - Escolha da cor do app e letra maior, no perfil.
 - Depois da primeira versão: acompanhamento por personal trainer.
 
@@ -60,6 +61,7 @@ proj_fichy/
 │   │   ├── middlewares/ login, limite de tentativas, segurança e erros
 │   │   ├── models/      models do Sequelize
 │   │   ├── routes/      rotas da API
+│   │   ├── services/    regras, como a conferência da ficha
 │   │   └── scripts/     utilitários
 │   └── tests/           testes automatizados
 ├── frontend/
@@ -67,11 +69,11 @@ proj_fichy/
 │   ├── src/
 │   │   ├── App.jsx      rotas das telas
 │   │   ├── styles.css   cores, letras e botões
-│   │   ├── componentes/ campos, avisos e barra com anilhas
+│   │   ├── componentes/ campos, avisos, menu e barra com anilhas
 │   │   ├── hooks/       sessão, busca de dados e envio de formulários
 │   │   ├── paginas/     uma por tela
 │   │   ├── servicos/    api.js, com todas as chamadas à API
-│   │   └── utils/       conferência dos campos
+│   │   └── utils/       conferência dos campos e textos
 │   └── tests/           testes das telas
 └── docs/                planejamento e desenho das telas
 ```
@@ -146,11 +148,14 @@ Todos rodam na raiz do projeto.
 | POST | `/api/auth/logout` | Público | Sai da conta |
 | GET | `/api/auth/eu` | Logado | Dados do usuário logado |
 | GET | `/api/exercicios` | Logado | Lista de exercícios |
+| GET, POST | `/api/fichas` | Logado | Lista e cria fichas |
+| GET, PUT, DELETE | `/api/fichas/:id` | Logado, só o dono | Abre, edita e apaga uma ficha |
 
 ## Segurança
 
 - Senhas guardadas apenas como hash bcrypt (custo 12), com mínimo de 8 caracteres.
 - Token JWT em cookie `httpOnly` e `SameSite=Lax`, válido por 7 dias.
+- Cada pessoa só acessa as próprias fichas; as dos outros respondem como inexistentes.
 - Limite de tentativas no login e no cadastro.
 - O login leva o mesmo tempo quando o e-mail não existe.
 - Erros em JSON, sem detalhes internos do servidor, e cabeçalhos de segurança na API.

@@ -1,13 +1,25 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { Exercicio, Usuario } from './models/index.js';
+import { Exercicio, Ficha, FichaExercicio, Usuario, sequelize } from './models/index.js';
 import { criarAuthRoutes } from './routes/authRoutes.js';
 import { criarExercicioRoutes } from './routes/exercicioRoutes.js';
+import { criarFichaRoutes } from './routes/fichaRoutes.js';
 import { cabecalhosDeSeguranca } from './middlewares/seguranca.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/erros.js';
 
+const modelosDaFicha = {
+  Ficha,
+  FichaExercicio,
+  Exercicio,
+  transacao: (fazer) => sequelize.transaction(fazer),
+};
+
 // Os testes passam models falsos, para não mexer no banco de verdade.
-export function criarApp({ usuarios = Usuario, exercicios = Exercicio } = {}) {
+export function criarApp({
+  usuarios = Usuario,
+  exercicios = Exercicio,
+  fichas = modelosDaFicha,
+} = {}) {
   const app = express();
 
   app.disable('x-powered-by');
@@ -21,6 +33,7 @@ export function criarApp({ usuarios = Usuario, exercicios = Exercicio } = {}) {
 
   app.use('/api/auth', criarAuthRoutes(usuarios));
   app.use('/api/exercicios', criarExercicioRoutes(exercicios));
+  app.use('/api/fichas', criarFichaRoutes(fichas));
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErros);

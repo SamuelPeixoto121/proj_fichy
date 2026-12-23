@@ -55,6 +55,7 @@ test('entra e depois sai da conta', async () => {
     senha: 'senha-da-ana',
   });
 
+  await pessoa.click(screen.getByRole('link', { name: 'Perfil' }));
   await pessoa.click(screen.getByRole('button', { name: 'Sair da conta' }));
   expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeTruthy();
 });
