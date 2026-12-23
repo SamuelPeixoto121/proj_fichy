@@ -11,23 +11,25 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 **Já implementado**
 
 - Banco de dados com 23 exercícios iniciais, separados por grupo muscular.
-- API de cadastro, login, saída e usuário logado, com testes automatizados.
+- Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
+- Telas com letras e botões grandes, "Mostrar senha" e avisos de erro com ícone e texto.
+- Testes automatizados da API e das telas.
 
 **Planejado**
 
-- Telas de cadastro e login.
 - Lista de exercícios, fichas de treino, registro do treino e histórico.
+- Escolha da cor do app e letra maior, no perfil.
 - Depois da primeira versão: acompanhamento por personal trainer.
 
 ## Tecnologias
 
 | Camada | Tecnologias |
 | --- | --- |
-| Frontend | React 19, Vite, CSS |
+| Frontend | React 19, React Router, Vite, CSS |
 | Backend | Node.js, Express 5 (MVC) |
 | Banco de dados | MySQL 8 com Sequelize |
 | Autenticação | JWT em cookie `httpOnly` e `bcryptjs` |
-| Testes | Vitest e Supertest |
+| Testes | Vitest, Supertest e Testing Library |
 | Organização | Monorepo com npm workspaces |
 
 ## Arquitetura
@@ -61,7 +63,15 @@ proj_fichy/
 │   └── tests/           testes automatizados
 ├── frontend/
 │   ├── index.html
-│   └── src/             App.jsx, main.jsx e styles.css
+│   ├── src/
+│   │   ├── App.jsx      rotas das telas
+│   │   ├── styles.css   cores, letras e botões
+│   │   ├── componentes/ campos, avisos e barra com anilhas
+│   │   ├── hooks/       sessão do usuário e envio de formulários
+│   │   ├── paginas/     uma por tela
+│   │   ├── servicos/    api.js, com todas as chamadas à API
+│   │   └── utils/       conferência dos campos
+│   └── tests/           testes das telas
 └── docs/                planejamento e desenho das telas
 ```
 
@@ -117,7 +127,9 @@ Todos rodam na raiz do projeto.
 | `npm run dev:frontend` | Inicia só o frontend |
 | `npm run build` | Compila o frontend |
 | `npm start` | Inicia a API sem recarregar sozinha |
-| `npm test` | Executa os testes do backend |
+| `npm test` | Executa todos os testes |
+| `npm run test:backend` | Executa só os testes da API |
+| `npm run test:frontend` | Executa só os testes das telas |
 | `npm run db:criar` | Cria o banco |
 | `npm run db:migrar` | Cria e atualiza as tabelas |
 | `npm run db:popular` | Insere os exercícios iniciais |
@@ -146,6 +158,11 @@ Todos rodam na raiz do projeto.
 ```powershell
 npm test
 ```
+
+## Créditos
+
+- Fonte [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), do Braille Institute, feita para facilitar a leitura (licença OFL).
+- O visual seguiu orientações do [unslop](https://github.com/heydamir/unslop), de Damir Sokolovsky (CC BY 4.0), e do [Hallmark](https://github.com/nutlope/hallmark) (MIT).
 
 ## Licença
 

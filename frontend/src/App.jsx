@@ -1,23 +1,38 @@
-import { useEffect, useState } from 'react';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { useSessao } from './hooks/useSessao.jsx';
+import Entrar from './paginas/Entrar.jsx';
+import CriarConta from './paginas/CriarConta.jsx';
+import Inicio from './paginas/Inicio.jsx';
+import SemConexao from './paginas/SemConexao.jsx';
+
+function SoLogado() {
+  const { usuario } = useSessao();
+  return usuario ? <Outlet /> : <Navigate to="/entrar" replace />;
+}
+
+function SoVisitante() {
+  const { usuario } = useSessao();
+  return usuario ? <Navigate to="/" replace /> : <Outlet />;
+}
 
 export default function App() {
-  const [situacao, setSituacao] = useState('Conectando...');
+  const { situacao } = useSessao();
 
-  useEffect(() => {
-    fetch('/api/saude')
-      .then((resposta) => {
-        if (!resposta.ok) throw new Error();
-        return resposta.json();
-      })
-      .then(() => setSituacao('Servidor ligado'))
-      .catch(() => setSituacao('Servidor desligado'));
-  }, []);
+  if (situacao === 'carregando') {
+    return <p className="carregando" role="status">Carregando...</p>;
+  }
+  if (situacao === 'sem-conexao') return <SemConexao />;
 
   return (
-    <main>
-      <h1>Fichy</h1>
-      <p>Seu treino, sem complicação.</p>
-      <p role="status">{situacao}</p>
-    </main>
+    <Routes>
+      <Route element={<SoVisitante />}>
+        <Route path="/entrar" element={<Entrar />} />
+        <Route path="/criar-conta" element={<CriarConta />} />
+      </Route>
+      <Route element={<SoLogado />}>
+        <Route path="/" element={<Inicio />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

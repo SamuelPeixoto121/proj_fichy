@@ -1,0 +1,42 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import * as api from '../servicos/api.js';
+
+const SessaoContext = createContext(null);
+
+export function SessaoProvider({ children }) {
+  const [usuario, setUsuario] = useState(null);
+  const [situacao, setSituacao] = useState('carregando');
+
+  const carregar = useCallback(async () => {
+    setSituacao('carregando');
+    try {
+      const dados = await api.buscarUsuario();
+      setUsuario(dados.usuario);
+      setSituacao('pronto');
+    } catch (erro) {
+      // 401 quer dizer apenas que ninguém entrou ainda.
+      setUsuario(null);
+      setSituacao(erro.status === 401 ? 'pronto' : 'sem-conexao');
+    }
+  }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const valor = {
+    usuario,
+    situacao,
+    carregar,
+    entrar: async (dados) => setUsuario((await api.entrar(dados)).usuario),
+    cadastrar: async (dados) => setUsuario((await api.cadastrar(dados)).usuario),
+    sair: async () => {
+      await api.sair();
+      setUsuario(null);
+    },
+  };
+
+  return <SessaoContext.Provider value={valor}>{children}</SessaoContext.Provider>;
+}
+
+export const useSessao = () => useContext(SessaoContext);

@@ -1,19 +1,241 @@
+:root {
+  /* Única cor que muda: a pessoa vai escolher no Perfil. O texto em cima dela é sempre preto. */
+  --cor: #f5c400;
+
+  --preto: #141414;
+  --branco: #ffffff;
+  --apoio: #555555;
+  --apoio-no-preto: #d6d6d6;
+
+  /* 18px; os tamanhos usam rem, então mudar aqui aumenta todas as letras. */
+  font-size: 112.5%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 18px;
-  background: #f6f7f5;
-  color: #1c211e;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  line-height: 1.35;
+  background: var(--branco);
+  color: var(--preto);
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--preto);
+  outline-offset: 3px;
+}
+
+/* Estrutura das telas */
+
+.tela {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  background: var(--preto);
+  color: var(--apoio-no-preto);
+  padding: 20px max(24px, calc(50% - 216px)) 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.topo h1 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--branco);
+  overflow-wrap: anywhere;
+}
+
+.topo :focus-visible {
+  outline-color: var(--branco);
+}
+
+.marca {
+  font-size: 2.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--branco);
+}
+
+.voltar {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--branco);
 }
 
 main {
-  max-width: 420px;
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-h1 {
+.titulo {
+  font-size: 1.55rem;
+}
+
+.apoio {
+  color: var(--apoio);
+}
+
+.carregando {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+/* Formulários */
+
+form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 2px solid var(--preto);
+  border-radius: 12px;
+  background: var(--branco);
+}
+
+.campo input::placeholder {
+  color: #6b6b6b;
+  opacity: 1;
+}
+
+.marcar {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.marcar input {
+  width: 26px;
+  height: 26px;
   margin: 0;
-  font-size: 44px;
-  color: #17633a;
+  accent-color: var(--preto);
+}
+
+.aviso-erro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 3px solid var(--preto);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.aviso-erro svg {
+  flex-shrink: 0;
+}
+
+/* Botões */
+
+.acoes {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.botao,
+.botao-secundario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: var(--preto);
+  cursor: pointer;
+}
+
+.botao {
+  min-height: 68px;
+  border: 0;
+  background: var(--cor);
+  font-size: 1.35rem;
+}
+
+.botao:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.botao-secundario {
+  min-height: 56px;
+  border: 2px solid var(--preto);
+  background: var(--branco);
+}
+
+/* Barra com anilhas */
+
+.barra {
+  display: block;
+  width: 100%;
+}
+
+.barra-ferro {
+  fill: currentColor;
+}
+
+.anilha {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.anilha.feita {
+  fill: var(--cor);
+}
+
+.topo .barra {
+  padding: 20px 0 14px;
+  color: var(--branco);
 }

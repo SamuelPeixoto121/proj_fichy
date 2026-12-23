@@ -7,7 +7,7 @@ App de treino de academia, simples o bastante para pessoas mais velhas. Projeto 
 Planejamento e telas: ver `docs/planejamento.md`.
 
 ## Tecnologias
-Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScript. Testes com Vitest e Supertest.
+Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScript. Testes com Vitest, Supertest e Testing Library.
 
 ## Como trabalhamos
 - Windows, PowerShell e VS Code; explicar para iniciante, com comandos exatos.
@@ -17,8 +17,16 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - Mesma organização dos outros projetos: pastas `backend` e `frontend`, npm workspaces, comandos na raiz com `npm`.
 - Sem serviços pagos. Segredos só no `backend/.env`, nunca no Git.
 
+## Visual
+- Preto (`#141414`) e branco fixos, mais uma cor de destaque. O padrão é amarelo (`#F5C400`), na variável `--cor` de `frontend/src/styles.css`.
+- A pessoa vai escolher a cor no Perfil (etapa 7): amarelo `#F5C400`, laranja `#FF8A1F`, vermelho `#FF5A4F`, rosa `#FF7DB0`, azul `#4DBDFF` ou verde `#A8D91A`. A escolha fica salva na conta.
+- Texto em cima da cor é sempre preto; a cor nunca é usada em letras. Avisos de erro têm ícone e texto, sem depender de cor.
+- Barra com anilhas: cada par pintado é uma etapa feita.
+- Tamanhos de letra em `rem`, para a opção de letra maior.
+
 ## Estado atual
 - [x] Etapa 0: desenho das telas
 - [x] Etapa 1: estrutura do projeto
 - [x] Etapa 2: banco, models e exercícios iniciais
-- [ ] Etapa 3: cadastro e login (API pronta; faltam as telas)
+- [x] Etapa 3: cadastro e login (API e telas)
+- [ ] Etapa 4: lista de exercícios
