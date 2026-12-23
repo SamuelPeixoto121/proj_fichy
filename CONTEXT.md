@@ -11,10 +11,11 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 
 ## Como trabalhamos
 - Windows, PowerShell e VS Code; explicar para iniciante, com comandos exatos.
-- Uma etapa por vez. Antes de cada commit: `npm.cmd test`, `git status`, `git diff --check`.
+- Uma etapa por vez. Antes de cada commit: `npm test`, `git status`, `git diff --check`.
 - Depois: commit em português (`feat:`, `fix:`, `docs:`, `chore:`), `git push` e árvore limpa.
 - Mudanças visuais: mostrar prévia e esperar aprovação.
-- Sem serviços pagos. Segredos só no `server/.env`, nunca no Git.
+- Mesma organização dos outros projetos: pastas `backend` e `frontend`, npm workspaces, comandos na raiz com `npm`.
+- Sem serviços pagos. Segredos só no `backend/.env`, nunca no Git.
 
 ## Estado atual
 - [x] Etapa 0: desenho das telas

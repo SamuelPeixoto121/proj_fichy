@@ -1,0 +1,24 @@
+{
+  "name": "fichy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App de treino de academia, simples para qualquer idade (Node.js + MySQL + React)",
+  "license": "MIT",
+  "workspaces": ["backend", "frontend"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "concurrently -n back,front \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend",
+    "test": "npm test -w backend",
+    "db:criar": "npm run db:criar -w backend",
+    "db:migrar": "npm run db:migrar -w backend",
+    "db:popular": "npm run db:popular -w backend",
+    "db:listar": "npm run db:listar -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
