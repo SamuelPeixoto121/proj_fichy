@@ -13,7 +13,11 @@ const responder = (status, corpo) =>
 
 // API falsa: cada teste diz o que cada rota responde.
 beforeEach(() => {
-  respostas = { '/api/auth/eu': () => responder(401, { erro: 'Entre na sua conta.' }) };
+  respostas = {
+    '/api/auth/eu': () => responder(401, { erro: 'Entre na sua conta.' }),
+    '/api/treinos/resumo': () => responder(200, { aberto: null, ultimos: [] }),
+    '/api/fichas': () => responder(200, { fichas: [] }),
+  };
   vi.stubGlobal('fetch', vi.fn(async (rota) => respostas[rota]()));
 });
 

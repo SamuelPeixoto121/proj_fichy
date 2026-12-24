@@ -42,3 +42,15 @@ export const buscarFicha = (id) => chamar('GET', `/fichas/${encodeURIComponent(i
 export const criarFicha = (dados) => chamar('POST', '/fichas', dados);
 export const editarFicha = (id, dados) => chamar('PUT', `/fichas/${id}`, dados);
 export const apagarFicha = (id) => chamar('DELETE', `/fichas/${id}`);
+
+export const comecarTreino = (fichaId) => chamar('POST', '/treinos', { fichaId });
+export const buscarTreino = (id) => chamar('GET', `/treinos/${encodeURIComponent(id)}`);
+export const finalizarTreino = (id) => chamar('PATCH', `/treinos/${id}/finalizar`);
+// "qual" é "exercício/número", por exemplo "3/1".
+export const salvarSerie = (id, qual, serie) => chamar('PUT', `/treinos/${id}/series/${qual}`, serie);
+export const desfazerSerie = (id, qual) => chamar('DELETE', `/treinos/${id}/series/${qual}`);
+
+export async function buscarInicio() {
+  const [resumo, { fichas }] = await Promise.all([chamar('GET', '/treinos/resumo'), buscarFichas()]);
+  return { ...resumo, fichas };
+}

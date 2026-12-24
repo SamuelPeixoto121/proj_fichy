@@ -457,6 +457,134 @@ form {
   text-align: center;
 }
 
+/* Início e treino */
+
+main section h2 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.centro {
+  text-align: center;
+}
+
+.treino-do-dia {
+  padding-top: 16px;
+  border-top: 1px solid #e2e2e2;
+}
+
+main .treino-do-dia h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+a.botao-texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.treinando {
+  gap: 12px;
+}
+
+.serie {
+  margin-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.numero-grande {
+  padding-top: 10px;
+  border-top: 1px solid #e2e2e2;
+  text-align: center;
+}
+
+.numero-grande > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.numero-grande button {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 2px solid var(--preto);
+  border-radius: 16px;
+  background: var(--branco);
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  /* Tocar várias vezes seguidas não pode dar zoom na tela. */
+  touch-action: manipulation;
+}
+
+.numero-grande button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.numero-grande input {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.botao-feito {
+  min-height: 80px;
+  font-size: 1.6rem;
+}
+
+.treinando .anilha {
+  transition: fill 250ms ease-out;
+}
+
+.dois-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dois-botoes > * {
+  flex: 1 1 130px;
+  width: auto;
+}
+
+.andamento {
+  flex-shrink: 0;
+  max-width: 55%;
+  font-size: 1rem;
+  text-align: right;
+}
+
+.cartao-corpo[aria-current='step'] {
+  background: var(--cor);
+}
+
+.cartao-corpo.cartao-topo {
+  border: 2px solid var(--preto);
+}
+
+.aviso-guardado {
+  padding: 12px 14px;
+  border: 2px dashed var(--preto);
+  border-radius: 12px;
+}
+
 /* Menu de baixo */
 
 .menu {

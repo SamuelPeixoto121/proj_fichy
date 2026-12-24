@@ -17,6 +17,8 @@ const responder = (status, corpo) => new Response(JSON.stringify(corpo), { statu
 beforeEach(() => {
   respostas = {
     '/api/auth/eu': () => responder(200, { usuario: ana }),
+    '/api/treinos/resumo': () => responder(200, { aberto: null, ultimos: [] }),
+    '/api/fichas': () => responder(200, { fichas: [] }),
     '/api/exercicios': () => responder(200, { exercicios }),
   };
   vi.stubGlobal('fetch', vi.fn(async (rota) => respostas[rota]()));

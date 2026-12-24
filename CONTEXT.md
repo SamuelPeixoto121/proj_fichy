@@ -33,4 +33,5 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - [x] Etapa 3: cadastro e login (API e telas)
 - [x] Etapa 4: lista de exercícios
 - [x] Etapa 5: fichas de treino (apagar só desativa a ficha, para o histórico guardar o nome)
-- [ ] Etapa 6: registro do treino
+- [x] Etapa 6: registro do treino (um em andamento por vez; a fila de séries fica em `frontend/src/hooks/useSeries.js`)
+- [ ] Etapa 7: histórico, letra maior e cor do app

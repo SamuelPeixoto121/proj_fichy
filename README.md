@@ -16,11 +16,13 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Lista de exercícios com explicação simples e filtro por parte do corpo.
 - Fichas de treino: criar, editar e apagar. Segurar e arrastar muda a ordem dos exercícios.
 - Guia dos 23 exercícios: ilustração do começo e do fim do movimento, o que usar, como segurar, passo a passo, respiração e cuidados.
+- Registro do treino: um exercício por vez, carga e repetições com botões − e +, desfazer e continuar de onde parou. Sem internet, as séries ficam guardadas no celular e são enviadas depois.
+- Resumo ao terminar e treinos da semana na tela inicial.
 - Testes automatizados da API e das telas.
 
 **Planejado**
 
-- Registro do treino e histórico.
+- Histórico de treinos.
 - Escolha da cor do app e letra maior, no perfil.
 - Depois da primeira versão: acompanhamento por personal trainer.
 
@@ -62,7 +64,7 @@ proj_fichy/
 │   │   ├── middlewares/ login, limite de tentativas, segurança e erros
 │   │   ├── models/      models do Sequelize
 │   │   ├── routes/      rotas da API
-│   │   ├── services/    regras, como a conferência da ficha
+│   │   ├── services/    regras: conferência dos dados e cargas anteriores
 │   │   └── scripts/     utilitários
 │   └── tests/           testes automatizados
 ├── frontend/
@@ -73,7 +75,7 @@ proj_fichy/
 │   │   ├── styles.css   cores, letras e botões
 │   │   ├── componentes/ campos, avisos, menu e barra com anilhas
 │   │   ├── dados/       guia completo de cada exercício
-│   │   ├── hooks/       sessão, busca de dados e envio de formulários
+│   │   ├── hooks/       sessão, busca de dados, envio e fila de séries
 │   │   ├── paginas/     uma por tela
 │   │   ├── servicos/    api.js, com todas as chamadas à API
 │   │   └── utils/       conferência dos campos e textos
@@ -153,12 +155,17 @@ Todos rodam na raiz do projeto.
 | GET | `/api/exercicios` | Logado | Lista de exercícios |
 | GET, POST | `/api/fichas` | Logado | Lista e cria fichas |
 | GET, PUT, DELETE | `/api/fichas/:id` | Logado, só o dono | Abre, edita e apaga uma ficha |
+| GET | `/api/treinos/resumo` | Logado | Treino em andamento e últimos treinos |
+| POST | `/api/treinos` | Logado | Começa um treino a partir de uma ficha |
+| GET | `/api/treinos/:id` | Logado, só o dono | Abre um treino |
+| PUT, DELETE | `/api/treinos/:id/series/:exercicioId/:numero` | Logado, só o dono | Salva ou desfaz uma série |
+| PATCH | `/api/treinos/:id/finalizar` | Logado, só o dono | Termina o treino |
 
 ## Segurança
 
 - Senhas guardadas apenas como hash bcrypt (custo 12), com mínimo de 8 caracteres.
 - Token JWT em cookie `httpOnly` e `SameSite=Lax`, válido por 7 dias.
-- Cada pessoa só acessa as próprias fichas; as dos outros respondem como inexistentes.
+- Cada pessoa só acessa as próprias fichas e treinos; os dos outros respondem como inexistentes.
 - Limite de tentativas no login e no cadastro.
 - O login leva o mesmo tempo quando o e-mail não existe.
 - Erros em JSON, sem detalhes internos do servidor, e cabeçalhos de segurança na API.
