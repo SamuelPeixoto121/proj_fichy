@@ -44,6 +44,7 @@ export const editarFicha = (id, dados) => chamar('PUT', `/fichas/${id}`, dados);
 export const apagarFicha = (id) => chamar('DELETE', `/fichas/${id}`);
 
 export const comecarTreino = (fichaId) => chamar('POST', '/treinos', { fichaId });
+export const buscarHistorico = (antesDe) => chamar('GET', antesDe ? `/treinos?antesDe=${antesDe}` : '/treinos');
 export const buscarTreino = (id) => chamar('GET', `/treinos/${encodeURIComponent(id)}`);
 export const finalizarTreino = (id) => chamar('PATCH', `/treinos/${id}/finalizar`);
 // "qual" é "exercício/número", por exemplo "3/1".

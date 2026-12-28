@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
+import { Op } from 'sequelize';
 import { criarApp } from '../src/app.js';
 
 process.env.JWT_SECRET = 'segredo-somente-para-os-testes-1234567890';
@@ -19,7 +20,12 @@ function modelosFalsos() {
   let treinos = [];
   let series = [];
   let proximoId = 1;
-  const combina = (registro, where) => Object.entries(where).every(([k, v]) => (registro[k] ?? null) === v);
+  const confere = (valor, filtro) => {
+    if (filtro?.[Op.lt] !== undefined) return valor < filtro[Op.lt];
+    if (filtro?.[Op.ne] !== undefined) return valor !== filtro[Op.ne];
+    return valor === filtro;
+  };
+  const combina = (registro, where) => Object.entries(where).every(([k, v]) => confere(registro[k] ?? null, v));
   const montar = (treino) => ({
     ...treino,
     ficha: treinoA,
@@ -33,7 +39,7 @@ function modelosFalsos() {
   return {
     Treino: {
       findOne: async (opcoes) => achar(opcoes)[0] ?? null,
-      findAll: async (opcoes) => achar(opcoes).reverse(),
+      findAll: async (opcoes) => achar(opcoes).reverse().slice(0, opcoes.limit),
       create: async (dados) => {
         const treino = { id: proximoId, ...dados };
         proximoId += 1;
@@ -67,6 +73,7 @@ describe('registro do treino', () => {
   const serie = { cargaKg: 30, repeticoes: 12 };
 
   it('exige login', async () => {
+    await request(app).get('/api/treinos').expect(401);
     await request(app).get('/api/treinos/resumo').expect(401);
     await request(app).post('/api/treinos').send({ fichaId: 5 }).expect(401);
   });
@@ -133,6 +140,29 @@ describe('registro do treino', () => {
     await comecar();
     expect((await chamar(1, 'patch', '/1/finalizar')).body).toEqual({ guardado: false });
     await chamar(1, 'get', '/1').expect(404);
+  });
+
+  it('lista os treinos terminados em partes, do mais novo para o mais antigo', async () => {
+    for (let id = 1; id <= 21; id += 1) {
+      await comecar();
+      await chamar(1, 'put', `/${id}/series/1/1`, serie);
+      await chamar(1, 'patch', `/${id}/finalizar`);
+    }
+    await comecar(); // o 22 fica em andamento e não aparece
+
+    const primeira = (await chamar(1, 'get', '').expect(200)).body;
+    expect(primeira.treinos.map((t) => t.id)).toEqual(Array.from({ length: 20 }, (_, i) => 21 - i));
+    expect(primeira.treinos[0]).toEqual({
+      id: 21, nome: 'Treino A', iniciadoEm: expect.any(String), finalizadoEm: expect.any(String),
+    });
+    expect(primeira.temMais).toBe(true);
+
+    const segunda = (await chamar(1, 'get', '?antesDe=2')).body;
+    expect(segunda.treinos.map((t) => t.id)).toEqual([1]);
+    expect(segunda.temMais).toBe(false);
+
+    await chamar(1, 'get', '?antesDe=abc').expect(400);
+    expect((await chamar(2, 'get', '')).body).toEqual({ treinos: [], temMais: false });
   });
 
   it('outra pessoa não vê, não registra e não termina', async () => {

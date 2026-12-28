@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useSessao } from './hooks/useSessao.jsx';
 import Entrar from './paginas/Entrar.jsx';
 import CriarConta from './paginas/CriarConta.jsx';
+import Historico from './paginas/Historico.jsx';
 import Inicio from './paginas/Inicio.jsx';
 import EscolherTreino from './paginas/EscolherTreino.jsx';
 import Exercicios from './paginas/Exercicios.jsx';
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="/fichas/:id/*" element={<MontarFicha />} />
         <Route path="/escolher-treino" element={<EscolherTreino />} />
         <Route path="/treino/:id/*" element={<Treino />} />
+        <Route path="/historico/*" element={<Historico />} />
         <Route path="/perfil" element={<Perfil />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

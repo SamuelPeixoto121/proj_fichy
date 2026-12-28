@@ -1,4 +1,7 @@
+import { Op } from 'sequelize';
 import { validarSerie } from '../services/validarSerie.js';
+
+const POR_PAGINA = 20;
 
 const nomeDaFicha = (treino) => treino.ficha?.nome ?? 'Treino';
 const serieParaTela = ({ numero, cargaKg, repeticoes }) => ({ numero, cargaKg: Number(cargaKg), repeticoes });
@@ -65,6 +68,36 @@ export function criarTreinoController({ Treino, SerieFeita, Ficha, FichaExercici
         ultimos: todos
           .filter((t) => t.finalizadoEm)
           .map((t) => ({ id: t.id, fichaId: t.fichaId, nome: nomeDaFicha(t), finalizadoEm: t.finalizadoEm })),
+      });
+    },
+
+    // Histórico, do mais novo para o mais antigo. "antesDe" é o id do último treino já mostrado.
+    async listar(req, res) {
+      const { antesDe } = req.query;
+      const where = { alunoId: req.usuarioId, finalizadoEm: { [Op.ne]: null } };
+
+      if (antesDe !== undefined) {
+        const id = Number(antesDe);
+        if (!Number.isInteger(id) || id < 1) return res.status(400).json({ erro: 'Treino não encontrado.' });
+        where.id = { [Op.lt]: id };
+      }
+
+      // Busca um a mais só para saber se ainda há treinos mais antigos.
+      const treinos = await Treino.findAll({
+        where,
+        include: [{ association: 'ficha' }],
+        order: [['id', 'DESC']],
+        limit: POR_PAGINA + 1,
+      });
+
+      res.json({
+        treinos: treinos.slice(0, POR_PAGINA).map((t) => ({
+          id: t.id,
+          nome: nomeDaFicha(t),
+          iniciadoEm: t.iniciadoEm,
+          finalizadoEm: t.finalizadoEm,
+        })),
+        temMais: treinos.length > POR_PAGINA,
       });
     },
 

@@ -18,11 +18,11 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Guia dos 23 exercícios: ilustração do começo e do fim do movimento, o que usar, como segurar, passo a passo, respiração e cuidados.
 - Registro do treino: um exercício por vez, carga e repetições com botões − e +, desfazer e continuar de onde parou. Sem internet, as séries ficam guardadas no celular e são enviadas depois.
 - Resumo ao terminar e treinos da semana na tela inicial.
+- Histórico de treinos por mês, com as cargas e repetições de cada exercício.
 - Testes automatizados da API e das telas.
 
 **Planejado**
 
-- Histórico de treinos.
 - Escolha da cor do app e letra maior, no perfil.
 - Depois da primeira versão: acompanhamento por personal trainer.
 
@@ -155,6 +155,7 @@ Todos rodam na raiz do projeto.
 | GET | `/api/exercicios` | Logado | Lista de exercícios |
 | GET, POST | `/api/fichas` | Logado | Lista e cria fichas |
 | GET, PUT, DELETE | `/api/fichas/:id` | Logado, só o dono | Abre, edita e apaga uma ficha |
+| GET | `/api/treinos` | Logado | Histórico, 20 por vez (`?antesDe=id` traz os mais antigos) |
 | GET | `/api/treinos/resumo` | Logado | Treino em andamento e últimos treinos |
 | POST | `/api/treinos` | Logado | Começa um treino a partir de uma ficha |
 | GET | `/api/treinos/:id` | Logado, só o dono | Abre um treino |

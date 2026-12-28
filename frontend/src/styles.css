@@ -288,8 +288,17 @@ form {
   border-bottom: 1px solid #e2e2e2;
 }
 
-.lista h2 {
+.lista h2,
+.lista h3 {
+  margin: 0;
   font-size: 1.2rem;
+}
+
+main section .mes {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--apoio);
 }
 
 .linha {

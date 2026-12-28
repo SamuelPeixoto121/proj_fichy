@@ -7,6 +7,7 @@ export function criarTreinoRoutes(modelos) {
   const controller = criarTreinoController(modelos);
 
   router.use(exigirLogin);
+  router.get('/', controller.listar);
   router.get('/resumo', controller.resumo);
   router.post('/', controller.comecar);
   router.get('/:id', controller.abrir);
