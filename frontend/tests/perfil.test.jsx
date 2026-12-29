@@ -10,7 +10,7 @@ let ana;
 let respostas;
 
 beforeEach(() => {
-  ana = { id: 1, nome: 'Ana', email: 'ana@exemplo.com', papel: 'aluno', letraMaior: false };
+  ana = { id: 1, nome: 'Ana', email: 'ana@exemplo.com', papel: 'aluno', letraMaior: false, cor: 'amarelo' };
   respostas = {
     'GET /api/auth/eu': () => responder(200, { usuario: ana }),
     'PATCH /api/auth/eu': (corpo) => {
@@ -40,6 +40,7 @@ function abrir() {
 }
 
 const letraMaior = () => document.documentElement.classList.contains('letra-maior');
+const corDoApp = () => document.documentElement.dataset.cor;
 const marcada = (nome) => screen.getByRole('button', { name: nome }).getAttribute('aria-pressed') === 'true';
 
 test('aumenta a letra, lembra ao abrir de novo e volta ao normal ao sair', async () => {
@@ -57,6 +58,34 @@ test('aumenta a letra, lembra ao abrir de novo e volta ao normal ao sair', async
   await pessoa.click(screen.getByRole('button', { name: 'Sair da conta' }));
   await screen.findByRole('heading', { name: 'Entrar' });
   expect(letraMaior()).toBe(false);
+});
+
+test('muda a cor, lembra ao abrir de novo e volta ao amarelo ao sair', async () => {
+  let pessoa = abrir();
+  await pessoa.click(await screen.findByRole('button', { name: 'azul' }));
+  expect(corDoApp()).toBe('azul');
+  expect(marcada('azul')).toBe(true);
+  expect(marcada('amarelo')).toBe(false);
+  expect(ana).toMatchObject({ cor: 'azul', letraMaior: false });
+
+  cleanup();
+  pessoa = abrir();
+  await screen.findByRole('button', { name: 'azul' });
+  expect(corDoApp()).toBe('azul');
+
+  await pessoa.click(screen.getByRole('button', { name: 'Sair da conta' }));
+  await screen.findByRole('heading', { name: 'Entrar' });
+  expect(corDoApp()).toBe('amarelo');
+});
+
+test('se não conseguir salvar a cor, avisa e volta para a de antes', async () => {
+  respostas['PATCH /api/auth/eu'] = () => responder(500, { erro: 'Erro interno do servidor.' });
+  const pessoa = abrir();
+  await pessoa.click(await screen.findByRole('button', { name: 'verde' }));
+
+  expect(await screen.findByText('Erro interno do servidor.')).toBeTruthy();
+  expect(corDoApp()).toBe('amarelo');
+  expect(marcada('amarelo')).toBe(true);
 });
 
 test('se não conseguir salvar, avisa e volta para a letra de antes', async () => {

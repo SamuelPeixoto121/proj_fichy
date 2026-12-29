@@ -1,5 +1,5 @@
 :root {
-  /* Única cor que muda: a pessoa vai escolher no Perfil. O texto em cima dela é sempre preto. */
+  /* Única cor que muda: a pessoa escolhe no Perfil. O texto em cima dela é sempre preto. */
   --cor: #f5c400;
 
   --preto: #141414;
@@ -9,6 +9,31 @@
 
   /* 18px; os tamanhos usam rem, então mudar aqui aumenta todas as letras. */
   font-size: 112.5%;
+}
+
+/* No <html>, pinta o app inteiro; nos botões do Perfil, cada um mostra a sua. */
+[data-cor='amarelo'] {
+  --cor: #f5c400;
+}
+
+[data-cor='laranja'] {
+  --cor: #ff8a1f;
+}
+
+[data-cor='vermelho'] {
+  --cor: #ff5a4f;
+}
+
+[data-cor='rosa'] {
+  --cor: #ff7db0;
+}
+
+[data-cor='azul'] {
+  --cor: #4dbdff;
+}
+
+[data-cor='verde'] {
+  --cor: #a8d91a;
 }
 
 /* 22px. Mais que isso, os nomes do menu se encostam nos celulares estreitos. */
@@ -606,6 +631,35 @@ a.botao-texto {
 }
 
 /* Opções do Perfil */
+
+/* Três por linha; duas quando a tela é estreita ou a letra é maior. */
+.cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cor {
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 2px solid var(--preto);
+  border-radius: 14px;
+  background: var(--cor);
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.cor[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--preto);
+}
 
 .opcoes {
   display: flex;

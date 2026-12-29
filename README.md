@@ -20,11 +20,11 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Resumo ao terminar e treinos da semana na tela inicial.
 - Histórico de treinos por mês, com as cargas e repetições de cada exercício.
 - Letra maior no app inteiro, escolhida no Perfil e salva na conta.
+- Seis opções de cor para o app, também no Perfil e salvas na conta.
 - Testes automatizados da API e das telas.
 
 **Planejado**
 
-- Escolha da cor do app, no perfil.
 - Depois da primeira versão: acompanhamento por personal trainer.
 
 ## Tecnologias
@@ -153,7 +153,7 @@ Todos rodam na raiz do projeto.
 | POST | `/api/auth/login` | Público | Entra na conta |
 | POST | `/api/auth/logout` | Público | Sai da conta |
 | GET | `/api/auth/eu` | Logado | Dados do usuário logado |
-| PATCH | `/api/auth/eu` | Logado | Salva o tamanho da letra |
+| PATCH | `/api/auth/eu` | Logado | Salva a cor do app e o tamanho da letra |
 | GET | `/api/exercicios` | Logado | Lista de exercícios |
 | GET, POST | `/api/fichas` | Logado | Lista e cria fichas |
 | GET, PUT, DELETE | `/api/fichas/:id` | Logado, só o dono | Abre, edita e apaga uma ficha |

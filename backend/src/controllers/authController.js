@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { CORES } from '../models/index.js';
 
 const CUSTO = 12;
 const DIAS_LOGADO = 7;
@@ -13,6 +14,7 @@ const dadosPublicos = (u) => ({
   email: u.email,
   papel: u.papel,
   letraMaior: Boolean(u.letraMaior),
+  cor: u.cor,
 });
 
 const texto = (valor) => (typeof valor === 'string' ? valor.trim() : '');
@@ -108,15 +110,29 @@ export function criarAuthController(Usuario) {
 
     // Preferências do Perfil. Só aceita o que está escrito aqui: nome, e-mail e papel não mudam por esta rota.
     async mudarPreferencias(req, res) {
-      const letraMaior = req.body?.letraMaior;
-      if (typeof letraMaior !== 'boolean') {
-        return res.status(400).json({ erro: 'Escolha o tamanho da letra.' });
+      const { letraMaior, cor } = req.body ?? {};
+      const novas = {};
+
+      if (letraMaior !== undefined) {
+        if (typeof letraMaior !== 'boolean') {
+          return res.status(400).json({ erro: 'Escolha o tamanho da letra.' });
+        }
+        novas.letraMaior = letraMaior;
+      }
+      if (cor !== undefined) {
+        if (!CORES.includes(cor)) {
+          return res.status(400).json({ erro: 'Escolha uma das cores da lista.' });
+        }
+        novas.cor = cor;
+      }
+      if (Object.keys(novas).length === 0) {
+        return res.status(400).json({ erro: 'Escolha a cor ou o tamanho da letra.' });
       }
 
       const usuario = await Usuario.findByPk(req.usuarioId);
       if (!usuario) return res.status(401).json({ erro: 'Conta não encontrada.' });
 
-      await usuario.update({ letraMaior });
+      await usuario.update(novas);
       res.json({ usuario: dadosPublicos(usuario) });
     },
   };

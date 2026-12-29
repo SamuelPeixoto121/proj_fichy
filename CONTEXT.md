@@ -19,7 +19,7 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 
 ## Visual
 - Preto (`#141414`) e branco fixos, mais uma cor de destaque. O padrão é amarelo (`#F5C400`), na variável `--cor` de `frontend/src/styles.css`.
-- A pessoa vai escolher a cor no Perfil (etapa 7): amarelo `#F5C400`, laranja `#FF8A1F`, vermelho `#FF5A4F`, rosa `#FF7DB0`, azul `#4DBDFF` ou verde `#A8D91A`. A escolha fica salva na conta.
+- A pessoa escolhe a cor no Perfil: amarelo `#F5C400`, laranja `#FF8A1F`, vermelho `#FF5A4F`, rosa `#FF7DB0`, azul `#4DBDFF` ou verde `#A8D91A`. A escolha fica salva na conta, pelo nome; os tons ficam no `styles.css`, em `[data-cor]`. Cor nova: mudar também o model, uma migration e `CorDoApp.jsx`.
 - Texto em cima da cor é sempre preto; a cor nunca é usada em letras. Avisos de erro têm ícone e texto, sem depender de cor.
 - Barra com anilhas: cada par pintado é uma etapa feita.
 - Exercício novo: escrever o guia em `frontend/src/dados/guias.js`, com o mesmo nome do banco, e pôr as imagens `-1` e `-2` em `frontend/public/exercicios`. Sem guia, o cartão mostra só a instrução curta.
@@ -34,4 +34,4 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - [x] Etapa 4: lista de exercícios
 - [x] Etapa 5: fichas de treino (apagar só desativa a ficha, para o histórico guardar o nome)
 - [x] Etapa 6: registro do treino (um em andamento por vez; a fila de séries fica em `frontend/src/hooks/useSeries.js`)
-- [ ] Etapa 7: histórico e letra maior (prontos), cor do app (falta)
+- [x] Etapa 7: histórico, letra maior e cor do app

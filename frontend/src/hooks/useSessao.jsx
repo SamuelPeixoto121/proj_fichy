@@ -29,6 +29,12 @@ export function SessaoProvider({ children }) {
     document.documentElement.classList.toggle('letra-maior', letraMaior);
   }, [letraMaior]);
 
+  // Sem ninguém logado, vale a cor padrão.
+  const cor = usuario?.cor ?? 'amarelo';
+  useLayoutEffect(() => {
+    document.documentElement.dataset.cor = cor;
+  }, [cor]);
+
   // Usado quando a API avisa que o login venceu: volta para a tela Entrar.
   const expirar = useCallback(() => setUsuario(null), []);
 
@@ -40,10 +46,10 @@ export function SessaoProvider({ children }) {
     entrar: async (dados) => setUsuario((await api.entrar(dados)).usuario),
     cadastrar: async (dados) => setUsuario((await api.cadastrar(dados)).usuario),
     // Muda na hora; se não der para salvar, volta como estava.
-    mudarLetra: async (maior) => {
-      setUsuario({ ...usuario, letraMaior: maior });
+    mudarPreferencias: async (novas) => {
+      setUsuario({ ...usuario, ...novas });
       try {
-        await api.mudarPreferencias({ letraMaior: maior });
+        await api.mudarPreferencias(novas);
       } catch (erro) {
         setUsuario(usuario);
         throw erro;

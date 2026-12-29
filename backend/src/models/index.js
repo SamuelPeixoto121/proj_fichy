@@ -6,6 +6,7 @@ const config = configuracoes[process.env.NODE_ENV || 'development'];
 export const sequelize = new Sequelize(config.database, config.username, config.password, config);
 
 const { INTEGER, STRING, TEXT, BOOLEAN, DATE, DECIMAL, ENUM } = DataTypes;
+export const CORES = ['amarelo', 'laranja', 'vermelho', 'rosa', 'azul', 'verde'];
 const obrigatorio = (type) => ({ type, allowNull: false });
 
 export const Usuario = sequelize.define('Usuario', {
@@ -14,6 +15,7 @@ export const Usuario = sequelize.define('Usuario', {
   senhaHash: obrigatorio(STRING(100)),
   papel: { ...obrigatorio(ENUM('aluno', 'personal')), defaultValue: 'aluno' },
   letraMaior: { ...obrigatorio(BOOLEAN), defaultValue: false },
+  cor: { ...obrigatorio(ENUM(...CORES)), defaultValue: 'amarelo' },
 }, { tableName: 'usuarios' });
 
 export const Exercicio = sequelize.define('Exercicio', {

@@ -15,7 +15,7 @@ function usuariosFalsos() {
       return lista.find((u) => u.id === id) ?? null;
     },
     async create(dados) {
-      const usuario = { id: lista.length + 1, papel: 'aluno', letraMaior: false, ...dados };
+      const usuario = { id: lista.length + 1, papel: 'aluno', letraMaior: false, cor: 'amarelo', ...dados };
       usuario.update = async (novos) => Object.assign(usuario, novos);
       lista.push(usuario);
       return usuario;
@@ -40,7 +40,7 @@ describe('cadastro e login', () => {
     const resposta = await cadastrar();
 
     expect(resposta.status).toBe(201);
-    expect(resposta.body.usuario).toEqual({ id: 1, nome: 'Maria', email: maria.email, papel: 'aluno', letraMaior: false });
+    expect(resposta.body.usuario).toEqual({ id: 1, nome: 'Maria', email: maria.email, papel: 'aluno', letraMaior: false, cor: 'amarelo' });
     expect(usuarios.lista[0].senhaHash).not.toContain(maria.senha);
     expect(resposta.headers['set-cookie'][0]).toContain('HttpOnly');
   });
@@ -81,6 +81,19 @@ describe('cadastro e login', () => {
     expect(eu.body.usuario).toMatchObject({ letraMaior: true, papel: 'aluno' });
 
     await navegador.patch('/api/auth/eu').send({ letraMaior: 'sim' }).expect(400);
+  });
+
+  it('guarda a cor sem mexer na letra e só aceita as cores da lista', async () => {
+    const navegador = request.agent(app);
+    await navegador.post('/api/auth/cadastro').send(maria);
+    await navegador.patch('/api/auth/eu').send({ letraMaior: true }).expect(200);
+    await navegador.patch('/api/auth/eu').send({ cor: 'azul' }).expect(200);
+
+    for (const errado of [{ cor: 'roxo' }, { cor: ['verde'] }, { cor: null }, { letraMaior: false, cor: 'roxo' }, {}]) {
+      await navegador.patch('/api/auth/eu').send(errado).expect(400);
+    }
+    const eu = await navegador.get('/api/auth/eu');
+    expect(eu.body.usuario).toMatchObject({ letraMaior: true, cor: 'azul' });
   });
 
   it('dá a mesma resposta para senha errada e e-mail desconhecido', async () => {
