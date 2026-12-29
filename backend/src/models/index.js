@@ -13,6 +13,7 @@ export const Usuario = sequelize.define('Usuario', {
   email: { ...obrigatorio(STRING(150)), unique: true },
   senhaHash: obrigatorio(STRING(100)),
   papel: { ...obrigatorio(ENUM('aluno', 'personal')), defaultValue: 'aluno' },
+  letraMaior: { ...obrigatorio(BOOLEAN), defaultValue: false },
 }, { tableName: 'usuarios' });
 
 export const Exercicio = sequelize.define('Exercicio', {

@@ -18,6 +18,7 @@ export function criarAuthRoutes(Usuario) {
   router.post('/login', limiteLogin, controller.entrar);
   router.post('/logout', controller.sair);
   router.get('/eu', exigirLogin, controller.eu);
+  router.patch('/eu', exigirLogin, controller.mudarPreferencias);
 
   return router;
 }

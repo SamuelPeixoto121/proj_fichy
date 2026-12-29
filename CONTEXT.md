@@ -24,7 +24,7 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - Barra com anilhas: cada par pintado é uma etapa feita.
 - Exercício novo: escrever o guia em `frontend/src/dados/guias.js`, com o mesmo nome do banco, e pôr as imagens `-1` e `-2` em `frontend/public/exercicios`. Sem guia, o cartão mostra só a instrução curta.
 - Ilustrações são CC BY-SA 4.0: manter os créditos no `README.md` e em `LICENCA.md`.
-- Tamanhos de letra em `rem`, para a opção de letra maior.
+- Tamanhos de letra em `rem`: a letra maior só troca o tamanho base (18px para 22px), com a classe `letra-maior` no `<html>`.
 
 ## Estado atual
 - [x] Etapa 0: desenho das telas
@@ -34,4 +34,4 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - [x] Etapa 4: lista de exercícios
 - [x] Etapa 5: fichas de treino (apagar só desativa a ficha, para o histórico guardar o nome)
 - [x] Etapa 6: registro do treino (um em andamento por vez; a fila de séries fica em `frontend/src/hooks/useSeries.js`)
-- [ ] Etapa 7: histórico (pronto), letra maior e cor do app (faltam)
+- [ ] Etapa 7: histórico e letra maior (prontos), cor do app (falta)

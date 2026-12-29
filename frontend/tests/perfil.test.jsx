@@ -1,0 +1,70 @@
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import App from '../src/App.jsx';
+import { SessaoProvider } from '../src/hooks/useSessao.jsx';
+
+const responder = (status, corpo) => new Response(corpo ? JSON.stringify(corpo) : null, { status });
+let ana;
+let respostas;
+
+beforeEach(() => {
+  ana = { id: 1, nome: 'Ana', email: 'ana@exemplo.com', papel: 'aluno', letraMaior: false };
+  respostas = {
+    'GET /api/auth/eu': () => responder(200, { usuario: ana }),
+    'PATCH /api/auth/eu': (corpo) => {
+      ana = { ...ana, ...corpo };
+      return responder(200, { usuario: ana });
+    },
+    'POST /api/auth/logout': () => responder(204),
+  };
+  vi.stubGlobal('fetch', vi.fn(async (rota, { method, body }) =>
+    respostas[`${method} ${rota}`](body && JSON.parse(body))));
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function abrir() {
+  render(
+    <MemoryRouter initialEntries={['/perfil']}>
+      <SessaoProvider>
+        <App />
+      </SessaoProvider>
+    </MemoryRouter>
+  );
+  return userEvent.setup();
+}
+
+const letraMaior = () => document.documentElement.classList.contains('letra-maior');
+const marcada = (nome) => screen.getByRole('button', { name: nome }).getAttribute('aria-pressed') === 'true';
+
+test('aumenta a letra, lembra ao abrir de novo e volta ao normal ao sair', async () => {
+  let pessoa = abrir();
+  await pessoa.click(await screen.findByRole('button', { name: 'Maior' }));
+  expect(letraMaior()).toBe(true);
+  expect(marcada('Maior')).toBe(true);
+  expect(ana.letraMaior).toBe(true);
+
+  cleanup();
+  pessoa = abrir();
+  await screen.findByRole('button', { name: 'Maior' });
+  expect(letraMaior()).toBe(true);
+
+  await pessoa.click(screen.getByRole('button', { name: 'Sair da conta' }));
+  await screen.findByRole('heading', { name: 'Entrar' });
+  expect(letraMaior()).toBe(false);
+});
+
+test('se não conseguir salvar, avisa e volta para a letra de antes', async () => {
+  respostas['PATCH /api/auth/eu'] = () => responder(500, { erro: 'Erro interno do servidor.' });
+  const pessoa = abrir();
+  await pessoa.click(await screen.findByRole('button', { name: 'Maior' }));
+
+  expect(await screen.findByText('Erro interno do servidor.')).toBeTruthy();
+  expect(letraMaior()).toBe(false);
+  expect(marcada('Normal')).toBe(true);
+});

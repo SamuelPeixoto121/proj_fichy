@@ -7,7 +7,13 @@ const DIAS_LOGADO = 7;
 // Usado quando o e-mail não existe, para o login demorar o mesmo tempo.
 const HASH_FALSO = bcrypt.hashSync('senha-que-ninguem-usa', CUSTO);
 
-const dadosPublicos = (u) => ({ id: u.id, nome: u.nome, email: u.email, papel: u.papel });
+const dadosPublicos = (u) => ({
+  id: u.id,
+  nome: u.nome,
+  email: u.email,
+  papel: u.papel,
+  letraMaior: Boolean(u.letraMaior),
+});
 
 const texto = (valor) => (typeof valor === 'string' ? valor.trim() : '');
 
@@ -97,6 +103,20 @@ export function criarAuthController(Usuario) {
       if (!usuario) {
         return res.status(401).json({ erro: 'Conta não encontrada.' });
       }
+      res.json({ usuario: dadosPublicos(usuario) });
+    },
+
+    // Preferências do Perfil. Só aceita o que está escrito aqui: nome, e-mail e papel não mudam por esta rota.
+    async mudarPreferencias(req, res) {
+      const letraMaior = req.body?.letraMaior;
+      if (typeof letraMaior !== 'boolean') {
+        return res.status(400).json({ erro: 'Escolha o tamanho da letra.' });
+      }
+
+      const usuario = await Usuario.findByPk(req.usuarioId);
+      if (!usuario) return res.status(401).json({ erro: 'Conta não encontrada.' });
+
+      await usuario.update({ letraMaior });
       res.json({ usuario: dadosPublicos(usuario) });
     },
   };

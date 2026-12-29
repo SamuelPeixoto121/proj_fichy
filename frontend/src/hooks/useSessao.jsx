@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState } from 'react';
 import * as api from '../servicos/api.js';
 
 const SessaoContext = createContext(null);
@@ -24,6 +24,11 @@ export function SessaoProvider({ children }) {
     carregar();
   }, [carregar]);
 
+  const letraMaior = Boolean(usuario?.letraMaior);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('letra-maior', letraMaior);
+  }, [letraMaior]);
+
   // Usado quando a API avisa que o login venceu: volta para a tela Entrar.
   const expirar = useCallback(() => setUsuario(null), []);
 
@@ -34,6 +39,16 @@ export function SessaoProvider({ children }) {
     expirar,
     entrar: async (dados) => setUsuario((await api.entrar(dados)).usuario),
     cadastrar: async (dados) => setUsuario((await api.cadastrar(dados)).usuario),
+    // Muda na hora; se não der para salvar, volta como estava.
+    mudarLetra: async (maior) => {
+      setUsuario({ ...usuario, letraMaior: maior });
+      try {
+        await api.mudarPreferencias({ letraMaior: maior });
+      } catch (erro) {
+        setUsuario(usuario);
+        throw erro;
+      }
+    },
     sair: async () => {
       await api.sair();
       setUsuario(null);
