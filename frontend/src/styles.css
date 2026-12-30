@@ -870,3 +870,97 @@ main .grupo-titulo {
 .cuidados p {
   margin-top: 12px;
 }
+
+/* Toque nos botões: afundam rápido e voltam com mola. Quem marca "data-apertado" é o utils/movimento.js. */
+
+:root {
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --mola: linear(
+      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%,
+      1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+      0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+    );
+  }
+}
+
+button:not(.cartao-topo),
+a.botao,
+a.botao-secundario,
+a.botao-texto,
+a.voltar,
+a.item {
+  transition: transform 650ms var(--mola), filter 250ms ease-out, background-color 200ms ease-out;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-apertado]:not(.cartao-topo) {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+  transition-duration: 110ms;
+  transition-timing-function: ease-out;
+}
+
+/* Os botões pequenos afundam mais, para dar para notar. */
+.numero-grande [data-apertado],
+.ajuste [data-apertado],
+.cor[data-apertado] {
+  transform: scale(0.88);
+}
+
+/* As linhas de uma lista não encolhem: ficam cinza e a seta anda. */
+.item[data-apertado] {
+  transform: none;
+  filter: none;
+  background: #e6e6e6;
+}
+
+.item > svg:last-child {
+  transition: transform 500ms var(--mola);
+}
+
+.item[data-apertado] > svg:last-child {
+  transform: translateX(5px);
+  transition-duration: 110ms;
+}
+
+.anilha {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anilha.feita {
+  animation: encaixar 650ms var(--mola);
+}
+
+[aria-pressed='true'] > svg {
+  animation: aparecer 550ms var(--mola);
+}
+
+@keyframes encaixar {
+  from {
+    transform: scale(1.5, 0.6);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-apertado],
+  .item[data-apertado] > svg:last-child {
+    transform: none !important;
+  }
+
+  .anilha.feita,
+  [aria-pressed='true'] > svg {
+    animation: none;
+  }
+}

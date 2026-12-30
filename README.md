@@ -32,6 +32,7 @@ As imagens são do app funcionando, com dados de exemplo.
 - Histórico de treinos por mês, com as cargas e repetições de cada exercício.
 - Letra maior no app inteiro, escolhida no Perfil e salva na conta.
 - Seis opções de cor para o app, também no Perfil e salvas na conta.
+- Botões que respondem ao toque com animação, desligada para quem pede menos movimento no celular.
 - Testes automatizados da API e das telas.
 
 **Próximo passo:** acompanhamento por personal trainer.

@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
+import { pediuMenosMovimento } from '../utils/movimento.js';
 
 const VISTAS = ['Movimento', 'Começo', 'Fim'];
 const TROCA = 1400;
-
-const pediuMenosMovimento = () =>
-  Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
 // Alterna o começo e o fim do exercício, ou para em um deles.
 export default function ImagemExercicio({ nome, imagem }) {

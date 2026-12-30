@@ -1,10 +1,12 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { deslizar } from '../utils/movimento.js';
 
 const escrever = (numero) => String(numero).replace('.', ',');
 
 // Número grande com − e +. Também dá para tocar nele e digitar.
 export default function NumeroGrande({ rotulo, valor, minimo, maximo, decimal = false, aoMudar }) {
   const id = useId();
+  const campo = useRef(null);
   const [rascunho, setRascunho] = useState(null);
   const formato = decimal ? /^\d{0,3}([.,]\d?)?$/ : /^\d{0,3}$/;
   const nome = rotulo.split(' ')[0].toLowerCase();
@@ -22,6 +24,7 @@ export default function NumeroGrande({ rotulo, valor, minimo, maximo, decimal = 
   function somar(quanto) {
     setRascunho(null);
     aoMudar(Math.min(Math.max(valor + quanto, minimo), maximo));
+    deslizar(campo.current, quanto);
   }
 
   return (
@@ -30,6 +33,7 @@ export default function NumeroGrande({ rotulo, valor, minimo, maximo, decimal = 
       <div>
         <button type="button" aria-label={`Diminuir ${nome}`} disabled={valor <= minimo} onClick={() => somar(-1)}>−</button>
         <input
+          ref={campo}
           id={id}
           type="text"
           inputMode={decimal ? 'decimal' : 'numeric'}

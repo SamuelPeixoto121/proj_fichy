@@ -22,6 +22,7 @@ Node.js, Express 5 (MVC), MySQL 8 com Sequelize, React com Vite. Tudo em JavaScr
 - A pessoa escolhe a cor no Perfil: amarelo `#F5C400`, laranja `#FF8A1F`, vermelho `#FF5A4F`, rosa `#FF7DB0`, azul `#4DBDFF` ou verde `#A8D91A`. A escolha fica salva na conta, pelo nome; os tons ficam no `styles.css`, em `[data-cor]`. Cor nova: mudar também o model, uma migration e `CorDoApp.jsx`.
 - Perfil: lista de configurações, uma tela para cada. Configuração nova: mais um item em `CONFIGURACOES`, no `Perfil.jsx`.
 - Texto em cima da cor é sempre preto; a cor nunca é usada em letras. Avisos de erro têm ícone e texto, sem depender de cor.
+- Todo botão afunda ao toque e volta com mola: `frontend/src/utils/movimento.js` marca o botão e a animação fica no fim do `styles.css`. Quem pede menos movimento no celular não vê.
 - Barra com anilhas: cada par pintado é uma etapa feita.
 - Exercício novo: escrever o guia em `frontend/src/dados/guias.js`, com o mesmo nome do banco, e pôr as imagens `-1` e `-2` em `frontend/public/exercicios`. Sem guia, o cartão mostra só a instrução curta.
 - Ilustrações são CC BY-SA 4.0: manter os créditos no `README.md` e em `LICENCA.md`.
