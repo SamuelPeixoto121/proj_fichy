@@ -28,9 +28,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function abrir() {
+function abrir(rota = '/perfil') {
   render(
-    <MemoryRouter initialEntries={['/perfil']}>
+    <MemoryRouter initialEntries={[rota]}>
       <SessaoProvider>
         <App />
       </SessaoProvider>
@@ -45,14 +45,15 @@ const marcada = (nome) => screen.getByRole('button', { name: nome }).getAttribut
 
 test('aumenta a letra, lembra ao abrir de novo e volta ao normal ao sair', async () => {
   let pessoa = abrir();
-  await pessoa.click(await screen.findByRole('button', { name: 'Maior' }));
+  await pessoa.click(await screen.findByRole('link', { name: 'Tamanho da letra normal' }));
+  await pessoa.click(screen.getByRole('button', { name: 'Maior' }));
   expect(letraMaior()).toBe(true);
   expect(marcada('Maior')).toBe(true);
   expect(ana.letraMaior).toBe(true);
 
   cleanup();
   pessoa = abrir();
-  await screen.findByRole('button', { name: 'Maior' });
+  await screen.findByRole('link', { name: 'Tamanho da letra maior' });
   expect(letraMaior()).toBe(true);
 
   await pessoa.click(screen.getByRole('button', { name: 'Sair da conta' }));
@@ -62,15 +63,19 @@ test('aumenta a letra, lembra ao abrir de novo e volta ao normal ao sair', async
 
 test('muda a cor, lembra ao abrir de novo e volta ao amarelo ao sair', async () => {
   let pessoa = abrir();
-  await pessoa.click(await screen.findByRole('button', { name: 'azul' }));
+  await pessoa.click(await screen.findByRole('link', { name: 'Cor do app amarelo' }));
+  await pessoa.click(screen.getByRole('button', { name: 'azul' }));
   expect(corDoApp()).toBe('azul');
   expect(marcada('azul')).toBe(true);
   expect(marcada('amarelo')).toBe(false);
   expect(ana).toMatchObject({ cor: 'azul', letraMaior: false });
 
+  await pessoa.click(screen.getByRole('link', { name: 'Voltar' }));
+  expect(screen.getByRole('link', { name: 'Cor do app azul' })).toBeTruthy();
+
   cleanup();
   pessoa = abrir();
-  await screen.findByRole('button', { name: 'azul' });
+  await screen.findByRole('link', { name: 'Cor do app azul' });
   expect(corDoApp()).toBe('azul');
 
   await pessoa.click(screen.getByRole('button', { name: 'Sair da conta' }));
@@ -80,7 +85,7 @@ test('muda a cor, lembra ao abrir de novo e volta ao amarelo ao sair', async () 
 
 test('se não conseguir salvar a cor, avisa e volta para a de antes', async () => {
   respostas['PATCH /api/auth/eu'] = () => responder(500, { erro: 'Erro interno do servidor.' });
-  const pessoa = abrir();
+  const pessoa = abrir('/perfil/cor');
   await pessoa.click(await screen.findByRole('button', { name: 'verde' }));
 
   expect(await screen.findByText('Erro interno do servidor.')).toBeTruthy();
@@ -90,10 +95,15 @@ test('se não conseguir salvar a cor, avisa e volta para a de antes', async () =
 
 test('se não conseguir salvar, avisa e volta para a letra de antes', async () => {
   respostas['PATCH /api/auth/eu'] = () => responder(500, { erro: 'Erro interno do servidor.' });
-  const pessoa = abrir();
+  const pessoa = abrir('/perfil/letra');
   await pessoa.click(await screen.findByRole('button', { name: 'Maior' }));
 
   expect(await screen.findByText('Erro interno do servidor.')).toBeTruthy();
   expect(letraMaior()).toBe(false);
   expect(marcada('Normal')).toBe(true);
+});
+
+test('endereço de configuração que não existe volta para o Perfil', async () => {
+  abrir('/perfil/toString');
+  expect(await screen.findByRole('heading', { name: 'Configurações' })).toBeTruthy();
 });

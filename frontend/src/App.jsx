@@ -51,7 +51,7 @@ export default function App() {
         <Route path="/escolher-treino" element={<EscolherTreino />} />
         <Route path="/treino/:id/*" element={<Treino />} />
         <Route path="/historico/*" element={<Historico />} />
-        <Route path="/perfil" element={<Perfil />} />
+        <Route path="/perfil/*" element={<Perfil />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

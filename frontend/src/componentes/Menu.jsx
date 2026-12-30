@@ -11,7 +11,7 @@ export default function Menu() {
   return (
     <nav className="menu" aria-label="Menu">
       {ITENS.map(({ para, texto, desenho }) => (
-        <NavLink key={para} to={para} end>
+        <NavLink key={para} to={para} end={para === '/'}>
           <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             {desenho}
           </svg>

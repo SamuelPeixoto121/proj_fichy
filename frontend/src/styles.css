@@ -630,14 +630,71 @@ a.botao-texto {
   border-radius: 12px;
 }
 
-/* Opções do Perfil */
+/* Perfil: lista de configurações */
+
+.perfil {
+  gap: 24px;
+}
+
+main .grupo-titulo {
+  font-size: 1rem;
+  color: var(--apoio);
+}
+
+.grupo {
+  border: 2px solid var(--preto);
+  border-radius: 16px;
+}
+
+.item {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.item + .item {
+  border-top: 1px solid #e2e2e2;
+  border-radius: 0 0 14px 14px;
+}
+
+.item > svg {
+  flex-shrink: 0;
+}
+
+.item > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.item small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--apoio);
+}
+
+.item small::first-letter {
+  text-transform: uppercase;
+}
+
+/* Opções de cada configuração */
 
 /* Três por linha; duas quando a tela é estreita ou a letra é maior. */
 .cores {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
   gap: 10px;
-  margin-top: 8px;
 }
 
 .cor {
