@@ -2,13 +2,24 @@
 
 App de **treino de academia**, simples o bastante para qualquer idade, desenvolvido como projeto de portfólio de Ciência da Computação. A ideia é o aluno ter a ficha no celular, registrar os treinos e acompanhar a evolução.
 
-> **Em desenvolvimento.** O que já funciona e o que falta está em [Funcionalidades](#funcionalidades).
+A primeira versão está completa: montar a ficha, registrar o treino série por série e consultar o histórico.
 
-Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.md).
+## Telas
+
+![Três telas do Fichy: o início com o próximo treino, o registro de uma série de agachamento e o resumo do treino concluído](docs/imagens/telas-treino.png)
+
+![Três telas do Fichy: o guia ilustrado do agachamento, o histórico de treinos e a escolha da cor do app](docs/imagens/telas-acompanhamento.png)
+
+As imagens são do app funcionando, com dados de exemplo.
+
+## Destaques
+
+- **Funciona com a internet falhando.** Durante o treino, cada série aparece na hora e entra em uma fila guardada no celular. O app tenta enviar de novo a cada 10 segundos e quando a conexão volta, e reenviar não duplica a série.
+- **Pensado para pessoas mais velhas.** Letras e botões grandes, opção de letra maior e um exercício por vez. O texto é preto sobre as seis cores do app, com contraste acima do recomendado (4,5:1), e as opções do Perfil não dependem só da cor.
+- **Cada pessoa vê só o que é dela.** Fichas e treinos são sempre buscados pelo dono, e os de outra pessoa respondem como inexistentes.
+- **O histórico não se perde.** Apagar uma ficha só a desativa, e os treinos antigos continuam com o nome dela.
 
 ## Funcionalidades
-
-**Já implementado**
 
 - Banco de dados com 23 exercícios iniciais, separados por grupo muscular.
 - Cadastro e login, com a conta aberta por 7 dias no mesmo navegador.
@@ -23,9 +34,7 @@ Para retomar o desenvolvimento, veja o resumo técnico em [CONTEXT.md](CONTEXT.m
 - Seis opções de cor para o app, também no Perfil e salvas na conta.
 - Testes automatizados da API e das telas.
 
-**Planejado**
-
-- Depois da primeira versão: acompanhamento por personal trainer.
+**Próximo passo:** acompanhamento por personal trainer.
 
 ## Tecnologias
 
@@ -81,7 +90,7 @@ proj_fichy/
 │   │   ├── servicos/    api.js, com todas as chamadas à API
 │   │   └── utils/       conferência dos campos e textos
 │   └── tests/           testes das telas
-└── docs/                planejamento e desenho das telas
+└── docs/                planejamento, desenho e imagens das telas
 ```
 
 ## Como rodar localmente
@@ -184,6 +193,8 @@ npm test
 - Fonte [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), do Braille Institute, feita para facilitar a leitura (licença OFL).
 - Ilustrações dos exercícios: [Everkinetic](https://github.com/everkinetic/data) e [Bryl Lim, Workout Guide](https://github.com/bryllim/workout-guide), sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br). Detalhes em [LICENCA.md](frontend/public/exercicios/LICENCA.md).
 - O visual seguiu orientações do [unslop](https://github.com/heydamir/unslop), de Damir Sokolovsky (CC BY 4.0), e do [Hallmark](https://github.com/nutlope/hallmark) (MIT).
+
+O resumo técnico para continuar o desenvolvimento está em [CONTEXT.md](CONTEXT.md).
 
 ## Licença
 
